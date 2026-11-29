@@ -864,7 +864,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .card__pip img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: top; display: block; }
 .card__link:hover .card__media .card__pip img { transform: none; }
-.card__pip span { position: absolute; top: 2px; right: 6px; color: rgba(255,255,255,.85); font-size: .56rem; letter-spacing: .06em; line-height: 12px; text-transform: uppercase; }
+.card__pip span { position: absolute; top: 2px; right: 6px; color: rgba(255,255,255,.85); font-size: .62rem; letter-spacing: .06em; line-height: 12px; text-transform: uppercase; }
 .card__pip:hover { transform: rotate(0) translateY(-6px) scale(1.03); box-shadow: 0 24px 50px rgba(0,0,0,.6), 0 0 0 1px var(--blue-soft); }
 
 .reel-modal {
@@ -1088,7 +1088,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .vtile__c--br { right: 8px; bottom: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
 .vtile:hover .vtile__c--tl { transform: translate(5px, 5px); } .vtile:hover .vtile__c--tr { transform: translate(-5px, 5px); }
 .vtile:hover .vtile__c--bl { transform: translate(5px, -5px); } .vtile:hover .vtile__c--br { transform: translate(-5px, -5px); }
-.vtile__top { position: absolute; z-index: 2; left: 26px; right: 26px; top: 10px; display: flex; justify-content: space-between; font-size: .56rem; letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.vtile__top { position: absolute; z-index: 2; left: 26px; right: 26px; top: 10px; display: flex; justify-content: space-between; font-size: .62rem; letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .vtile__top > span:first-child { display: inline-flex; align-items: center; gap: .35rem; }
 .vtile__rec { width: 6px; height: 6px; border-radius: 50%; background: #FF4B3E; opacity: .5; }
 .vtile.is-on .vtile__rec, .vtile:hover .vtile__rec { opacity: 1; animation: caret 1s steps(1) infinite; }
@@ -1117,3 +1117,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .vids { padding-bottom: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .vtile__frame { transform: none !important; } }
+
+/* ---------- Revisión de dispositivos ---------- */
+/* tablet: dos clips a la vista, así los videos de baja resolución no se ven tan grandes */
+@media (min-width: 600px) and (max-width: 900px) { .vtile { flex-basis: 46%; } }
+/* "Ver proyectos": zona táctil cómoda en tablets */
+.hero__scroll { padding: .7rem 0; }
