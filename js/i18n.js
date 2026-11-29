@@ -73,7 +73,7 @@
     [".badge textPath", 0, "DESIGN ✦ CODE ✦ BRAND ✦ URUGUAY ✦"],
     [".badge__core small", 0, "Since"],
     [".hero__intro", 0, '<span class="reveal-line"><span>I design and build</span></span><span class="reveal-line"><span><em>brands</em>, websites and video</span></span><span class="reveal-line"><span>with an athlete’s method.</span></span>'],
-    [".stack__list", 0, "<li>HTML</li><li>CSS</li><li>JavaScript</li><li>GSAP</li><li>ScrollTrigger</li><li>Lenis</li><li>Canvas</li><li>SVG</li><li>Web Audio</li><li>DaVinci Resolve</li><li>PWA</li><li>REST APIs</li><li>Technical SEO</li><li>i18n</li><li>GitHub Pages</li>"], [".stack__list", 1, "<li>HTML</li><li>CSS</li><li>JavaScript</li><li>GSAP</li><li>ScrollTrigger</li><li>Lenis</li><li>Canvas</li><li>SVG</li><li>Web Audio</li><li>DaVinci Resolve</li><li>PWA</li><li>REST APIs</li><li>Technical SEO</li><li>i18n</li><li>GitHub Pages</li>"],
+    [".stack__list", 0, "<li>HTML</li><li>CSS</li><li>JavaScript</li><li>GSAP</li><li>ScrollTrigger</li><li>Lenis</li><li>Canvas</li><li>SVG</li><li>Web Audio</li><li>DaVinci Resolve</li><li>PWA</li><li>Supabase</li><li>REST APIs</li><li>Technical SEO</li><li>i18n</li><li>GitHub Pages</li>"], [".stack__list", 1, "<li>HTML</li><li>CSS</li><li>JavaScript</li><li>GSAP</li><li>ScrollTrigger</li><li>Lenis</li><li>Canvas</li><li>SVG</li><li>Web Audio</li><li>DaVinci Resolve</li><li>PWA</li><li>Supabase</li><li>REST APIs</li><li>Technical SEO</li><li>i18n</li><li>GitHub Pages</li>"],
     [".hero__tags", 0, "<li>Brand</li><li>Web</li><li>Video</li><li>Punta del Este, UY</li>"],
     [".hero__scroll span", 0, "See projects"],
     [".marquee__track", 0, '<span>Judo</span><i>✦</i><span class="serif">Surf</span><i>✦</i><span>Brands</span><i>✦</i><span class="serif">Websites</span><i>✦</i><span>Video editing</span><i>✦</i><span class="serif">Content</span><i>✦</i><span>Motion</span><i>✦</i><span class="serif">Art direction</span><i>✦</i>'],
@@ -90,7 +90,7 @@
     [".manifesto__foot p", 1, "The other half of my life is sport. I train judo, coach strength training, and grew up in a family of high-performance athletes. That shapes how I work: clear goals, consistency and measured adjustments. I work in Spanish and English (C2)."],
     // trabajo
     ["#trabajo .label", 0, "(02) — Selected work"],
-    [".work__head .big-title", 0, kh("Work") + '<sup class="mono" aria-hidden="true">05</sup>'], [".hero__name .sr-only", 0, "Manuel Alzugaray — Brand, web and video design &amp; development in Punta del Este, Uruguay"],
+    [".work__head .big-title", 0, kh("Work") + '<sup class="mono" aria-hidden="true">06</sup>'], [".hero__name .sr-only", 0, "Manuel Alzugaray — Brand, web and video design &amp; development in Punta del Este, Uruguay"],
     [".work__intro", 0, "Own and client projects, from idea to launch. Each one treated as a product: with a goal, an audience and something to improve next."],
     [".reel__play span", 0, "Watch with sound"], [".reel__top > span", 0, "<i class=\"reel__rec\"></i>REC · Eventos PDE reel"],
     [".reel-modal__close", 0, "Close ✕"],
@@ -119,7 +119,7 @@
     [".step p", 2, "Custom training plans with progress tracking. Clients came on their own, through referrals and social media."],
     [".step p", 3, "Responsible for pool safety during the season and for daily service to residents and visitors."],
     [".step p", 4, "A formal technical foundation for what I was already doing on my own. Not completed: I took what I needed and kept building."],
-    [".step p", 5, "Launched Punta del Este’s events guide in three languages, added apps and sites for judo and built my own products: a CRM and a music player. Alongside, a Business Administration course."],
+    [".step p", 5, "Launched Punta del Este’s events guide in three languages, added apps and sites for judo and built my own products: a CRM, a music player and a team workflow SaaS. Alongside, a Business Administration course."],
     [".step p", 6, "Moving to study and train judo more often, aiming to enter the competitive circuit."],
     [".step--cv .step__tag", 0, "All on one page"], [".step--cv h3", 0, "See the full CV"], [".step--cv p", 0, "Experience, education, languages and references. Ready to print or save as PDF."],
     [".path__cvfix", 0, "Full CV ↗"],
@@ -140,7 +140,7 @@
     [".mstep__out", 0, "Deliverable · brief and goals"], [".mstep__out", 1, "Deliverable · sitemap and references"],
     [".mstep__out", 2, "Deliverable · live prototype"], [".mstep__out", 3, "Deliverable · launch and metrics"],
     [".caps .label", 0, "Capabilities"],
-    [".caps__list", 0, "<li>Brand identity</li><li>Art direction</li><li>Web design</li><li>Front-end development</li><li>Motion &amp; interaction</li><li>Installable apps (PWA)</li><li>Dashboards &amp; CRM</li><li>Multilingual SEO</li><li>Video editing</li><li>Social content</li><li>Copywriting ES / EN</li><li>Training programming</li>"],
+    [".caps__list", 0, "<li>Brand identity</li><li>Art direction</li><li>Web design</li><li>Front-end development</li><li>Motion &amp; interaction</li><li>Installable apps (PWA)</li><li>Dashboards &amp; CRM</li><li>SaaS products</li><li>Multilingual SEO</li><li>Video editing</li><li>Social content</li><li>Copywriting ES / EN</li><li>Training programming</li>"],
     // contacto
     [".contact__label", 0, '(06) — Contact <span class="avail"><i></i>Available for projects · 2026</span>'],
     [".contact__title", 0, kh("Let’s talk")],
@@ -212,6 +212,14 @@
       role: "Product, design and development", challenge: "A complete streaming experience with a real catalogue and no backend of its own",
       tags: ["Product", "Audio", "API", "PWA"], cta: "Listen on Pulso", cursor: "Listen ↗",
       alt: "Pulso home screen with trends and genres",
+    },
+    "/SAAS/": {
+      year: "2026 — SaaS",
+      p: "Work management software for teams: drag-and-drop kanban boards, list, calendar, projects and a metrics dashboard. Each team gets its own workspace, with members, roles and changes that sync in real time.",
+      results: '<li><b>3</b><span class="mono">roles: admin, member and read-only</span></li><li><b>Live</b><span class="mono">real-time changes for the whole team</span></li><li><b>Auth</b><span class="mono">accounts and data protected per user</span></li>',
+      role: "Product, design and development", challenge: "A complete multi-user product: accounts, permissions and shared data that updates itself",
+      tags: ["SaaS", "Product", "Real time", "Supabase"], cta: "Open Cadence", cursor: "Open Cadence ↗",
+      alt: "Cadence sign-in screen",
     },
   };
   Object.entries(CARDS).forEach(([href, c]) => {
