@@ -587,12 +587,14 @@ const T = window.T || ((es) => es);
   });
 
   /* ---------- Cambio de fondo claro/oscuro ---------- */
+  // el fondo es oscuro mientras CUALQUIER sección oscura esté activa: con secciones oscuras pegadas
+  // (Trabajo → Video) una no apaga lo que prendió la otra
+  const darkTriggers = [];
+  const syncDark = () => document.body.classList.toggle("is-dark", darkTriggers.some((t) => t.isActive));
   $$("[data-theme='dark']").forEach((sec) => {
-    ScrollTrigger.create({
-      trigger: sec, start: "top 55%", end: "bottom 45%",
-      onToggle: (self) => document.body.classList.toggle("is-dark", self.isActive),
-    });
+    darkTriggers.push(ScrollTrigger.create({ trigger: sec, start: "top 55%", end: "bottom 45%", onToggle: syncDark }));
   });
+  syncDark();
 
   /* ---------- Títulos y bloques que aparecen ---------- */
   [".big-title", ".contact__title"].forEach((sel) => {
