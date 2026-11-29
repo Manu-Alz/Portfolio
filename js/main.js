@@ -209,6 +209,7 @@ const T = window.T || ((es) => es);
     const openReel = (r, e) => {
       e.preventDefault(); e.stopPropagation(); // la tarjeta es un link: el reel no debe abrir el sitio
       mv.src = r.dataset.reel; mv.currentTime = 0; mv.muted = false;
+      modal.classList.toggle("is-small", r.hasAttribute("data-small")); // clips de baja resolución: ventana mediana
       modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
       mv.play().catch(() => {});
       window.__lenis && window.__lenis.stop();
@@ -240,6 +241,34 @@ const T = window.T || ((es) => es);
       r.addEventListener("click", (e) => openReel(r, e));
       r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openReel(r, e); });
     });
+    // galería de video: cada clip muestra un cuadro fijo; se reproduce mudo al pasar el mouse
+    // (en pantallas táctiles, el que queda centrado en la tira) y al tocarlo se abre con sonido
+    const mmss2 = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    const tiles = $$(".vtile");
+    const playTile = (t, on) => {
+      const v = $("video", t);
+      t.classList.toggle("is-on", on);
+      if (on && !reduce) v.play().catch(() => {}); else v.pause();
+    };
+    tiles.forEach((t) => {
+      const v = $("video", t), bar = $(".vtile__bar i", t), tcEl = $("[data-vt-tc]", t);
+      v.addEventListener("loadedmetadata", () => { if (v.paused && v.currentTime === 0) v.currentTime = Math.min(0.8, v.duration / 3); }, { once: true });
+      v.addEventListener("timeupdate", () => {
+        if (!v.duration) return;
+        bar.style.transform = `scaleX(${v.currentTime / v.duration})`;
+        tcEl.textContent = `${mmss2(v.currentTime)} / ${mmss2(v.duration)}`;
+      });
+      if (fine) {
+        t.addEventListener("pointerenter", () => playTile(t, true));
+        t.addEventListener("pointerleave", () => playTile(t, false));
+      }
+      t.addEventListener("click", (e) => { playTile(t, false); openReel(t, e); });
+      t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openReel(t, e); });
+    });
+    if (!fine && tiles.length) {
+      const io = new IntersectionObserver((ens) => ens.forEach((en) => playTile(en.target, en.intersectionRatio > 0.75)), { threshold: [0, 0.75, 1] });
+      tiles.forEach((t) => io.observe(t));
+    }
     $(".reel-modal__close").addEventListener("click", closeReel);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeReel(); });
     addEventListener("keydown", (e) => { if (e.key === "Escape") closeReel(); });
@@ -581,6 +610,10 @@ const T = window.T || ((es) => es);
   gsap.from(".footer__mark span", { yPercent: 100, ease: "none", scrollTrigger: { trigger: ".footer__mark", start: "top bottom", end: "bottom bottom", scrub: true } });
   gsap.from(".contact__row > *", { opacity: 0, y: 40, duration: 1.2, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".contact__row", start: "top 90%" } });
 
+  /* ---------- Galería de video: los clips entran escalonados ---------- */
+  gsap.from(".vids__head > *", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".vids", start: "top 80%" } });
+  gsap.from(".vtile", { opacity: 0, y: 60, duration: 1.2, stagger: 0.1, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".vids__grid", start: "top 88%" } });
+
   /* ---------- Tarjetas de trabajo apiladas ---------- */
   const cards = $$(".card");
   cards.forEach((card, i) => {
@@ -686,7 +719,7 @@ const T = window.T || ((es) => es);
   }
 
   /* ---------- Indicador de sección (abajo a la izquierda) ---------- */
-  const sects = [["inicio", "00", T("Inicio", "Home")], ["sobre", "01", T("Sobre mí", "About")], ["trabajo", "02", T("Trabajo", "Work")], ["hago", "03", T("Servicios", "Services")],
+  const sects = [["inicio", "00", T("Inicio", "Home")], ["sobre", "01", T("Sobre mí", "About")], ["trabajo", "02", T("Trabajo", "Work")], ["video", "02", T("Video", "Video")], ["hago", "03", T("Servicios", "Services")],
     ["trayectoria", "04", T("Trayectoria", "Journey")], ["atleta", "05", T("Método", "Method")], ["contacto", "06", T("Contacto", "Contact")]];
   const sN = $(".sect__n"), sT = $(".sect__t");
   let curSect = "inicio";

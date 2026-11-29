@@ -1057,3 +1057,61 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .path__cvfix { display: none; }
   .step--cv { display: none; } /* en celular el botón ya está junto al título */
 }
+
+/* ---------- Video: galería de edición (misma estética que el reel) ---------- */
+.vids { padding: clamp(3rem, 6vw, 6rem) var(--pad) clamp(6rem, 10vw, 9rem); background: var(--bg); color: var(--fg); }
+.vids__head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem 3rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.vids__head .label { grid-column: 1 / -1; margin-bottom: 0; }
+.vids__t { margin: 0; font-size: clamp(2.2rem, 4.6vw, 4.6rem); font-weight: 700; line-height: .95; letter-spacing: -.045em; }
+.vids__t em { color: var(--blue-soft); font-weight: 400; }
+.vids__intro { margin: 0; color: var(--muted); max-width: 40ch; justify-self: end; }
+.vids__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.2rem, 2.4vw, 2.4rem); }
+.vtile { cursor: pointer; outline: none; transition: opacity .5s var(--ease-out), filter .5s var(--ease-out); }
+.vtile__frame {
+  position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000;
+  box-shadow: 0 18px 40px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.14);
+  transition: transform .7s var(--ease-out), box-shadow .5s;
+}
+/* inclinados como la ventana del reel; al pasar el mouse se enderezan y toman foco */
+.vtile:nth-child(odd) .vtile__frame { transform: rotate(-2.2deg); }
+.vtile:nth-child(even) .vtile__frame { transform: rotate(1.8deg) translateY(10px); }
+.vtile:hover .vtile__frame, .vtile:focus-visible .vtile__frame, .vtile.is-on .vtile__frame { transform: none scale(1.04); box-shadow: 0 26px 60px rgba(0,0,0,.6), 0 0 0 1px var(--blue-soft); }
+@media (hover: hover) { .vids__grid:hover .vtile:not(:hover) { opacity: .4; filter: blur(2px) saturate(.6); } }
+.vtile video { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.85) brightness(.8); transition: filter .5s; }
+.vtile:hover video, .vtile.is-on video { filter: none; }
+.vtile__c { position: absolute; z-index: 2; width: 12px; height: 12px; border: 0 solid rgba(255,255,255,.85); transition: transform .5s var(--ease-out); }
+.vtile__c--tl { left: 8px; top: 8px; border-top-width: 1.5px; border-left-width: 1.5px; }
+.vtile__c--tr { right: 8px; top: 8px; border-top-width: 1.5px; border-right-width: 1.5px; }
+.vtile__c--bl { left: 8px; bottom: 8px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.vtile__c--br { right: 8px; bottom: 8px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.vtile:hover .vtile__c--tl { transform: translate(5px, 5px); } .vtile:hover .vtile__c--tr { transform: translate(-5px, 5px); }
+.vtile:hover .vtile__c--bl { transform: translate(5px, -5px); } .vtile:hover .vtile__c--br { transform: translate(-5px, -5px); }
+.vtile__top { position: absolute; z-index: 2; left: 26px; right: 26px; top: 10px; display: flex; justify-content: space-between; font-size: .56rem; letter-spacing: .06em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.vtile__top > span:first-child { display: inline-flex; align-items: center; gap: .35rem; }
+.vtile__rec { width: 6px; height: 6px; border-radius: 50%; background: #FF4B3E; opacity: .5; }
+.vtile.is-on .vtile__rec, .vtile:hover .vtile__rec { opacity: 1; animation: caret 1s steps(1) infinite; }
+.vtile__play {
+  position: absolute; z-index: 2; left: 50%; top: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .7rem; color: #fff; background: var(--blue); box-shadow: 0 6px 20px rgba(39,66,255,.45);
+  transition: transform .5s var(--ease-out), opacity .4s;
+}
+.vtile:hover .vtile__play, .vtile.is-on .vtile__play { opacity: 0; transform: scale(.6); }
+.vtile__bar { position: absolute; z-index: 2; left: 26px; right: 26px; bottom: 13px; height: 2px; background: rgba(255,255,255,.25); }
+.vtile__bar i { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
+.vtile__meta { display: grid; grid-template-columns: 2.2rem 1fr; gap: .2rem 0; margin-top: 1.4rem; }
+.vtile__n { grid-row: span 2; color: var(--blue-soft); font-size: .68rem; padding-top: .3rem; }
+.vtile__name { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.vtile__what { font-size: .62rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+/* reproductor: los clips de baja resolución se abren en una ventana mediana, no a pantalla completa */
+.reel-modal.is-small video { max-width: min(720px, 92vw); }
+@media (max-width: 1100px) { .vids__grid { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; } }
+@media (max-width: 900px) {
+  .vids__head { grid-template-columns: 1fr; }
+  .vids__intro { justify-self: start; }
+  /* celular: tira horizontal que se desliza */
+  .vids__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.2rem; margin: 0 calc(var(--pad) * -1); padding: 1rem var(--pad) 1.5rem; scrollbar-width: none; }
+  .vids__grid::-webkit-scrollbar { display: none; }
+  .vtile { flex: 0 0 78%; scroll-snap-align: center; }
+  .vids { padding-bottom: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .vtile__frame { transform: none !important; } }

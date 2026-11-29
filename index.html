@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=467f673d">
+  <link rel="stylesheet" href="css/styles.css?v=cf9541dc">
   <script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('quickLoad')){d.classList.add('is-quick');}}catch(e){}setTimeout(function(){if(!window.gsap){d.classList.remove('js','is-quick');}},4000);})(document.documentElement);</script>
 </head>
 <body>
@@ -325,6 +325,57 @@
       </div>
     </section>
 
+    <!-- ============ VIDEO (galería de edición) ============ -->
+    <section class="vids" id="video" data-theme="dark" aria-labelledby="vids-t">
+      <header class="vids__head">
+        <p class="label mono">(Video) — Edición y motion</p>
+        <h2 class="vids__t" id="vids-t">Piezas de video para <em>marcas</em> y eventos.</h2>
+        <p class="vids__intro">Edición, ritmo, color y sonido. Cada pieza se ve en miniatura; tocala para verla con sonido.</p>
+      </header>
+      <ul class="vids__grid">
+        <li class="vtile" role="button" tabindex="0" data-reel="assets/work/eventos-reel.mp4" data-cursor="Ver con sonido ▶" aria-label="Ver el reel de Eventos PDE con sonido">
+          <div class="vtile__frame">
+            <video muted loop playsinline preload="metadata" src="assets/work/eventos-reel.mp4"></video>
+            <i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i>
+            <span class="vtile__top mono"><span><i class="vtile__rec"></i>REC</span><span data-vt-tc>00:00 / 00:13</span></span>
+            <span class="vtile__play" aria-hidden="true">▶</span>
+            <span class="vtile__bar"><i></i></span>
+          </div>
+          <div class="vtile__meta"><span class="vtile__n mono">01</span><b class="vtile__name">Eventos PDE</b><span class="vtile__what mono">Reel de marca · rodaje, edición y motion</span></div>
+        </li>
+        <li class="vtile" role="button" tabindex="0" data-reel="assets/video/onze-drop.mp4" data-small data-cursor="Ver con sonido ▶" aria-label="Ver el video del drop de verano de Onze con sonido">
+          <div class="vtile__frame">
+            <video muted loop playsinline preload="metadata" src="assets/video/onze-drop.mp4"></video>
+            <i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i>
+            <span class="vtile__top mono"><span><i class="vtile__rec"></i>REC</span><span data-vt-tc>00:00 / 00:12</span></span>
+            <span class="vtile__play" aria-hidden="true">▶</span>
+            <span class="vtile__bar"><i></i></span>
+          </div>
+          <div class="vtile__meta"><span class="vtile__n mono">02</span><b class="vtile__name">Onze</b><span class="vtile__what mono">Drop de verano · marca de ropa suiza</span></div>
+        </li>
+        <li class="vtile" role="button" tabindex="0" data-reel="assets/video/mixed-media.mp4" data-small data-cursor="Ver con sonido ▶" aria-label="Ver el video del concurso Mixed-media con sonido">
+          <div class="vtile__frame">
+            <video muted loop playsinline preload="metadata" src="assets/video/mixed-media.mp4"></video>
+            <i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i>
+            <span class="vtile__top mono"><span><i class="vtile__rec"></i>REC</span><span data-vt-tc>00:00 / 00:09</span></span>
+            <span class="vtile__play" aria-hidden="true">▶</span>
+            <span class="vtile__bar"><i></i></span>
+          </div>
+          <div class="vtile__meta"><span class="vtile__n mono">03</span><b class="vtile__name">Mixed-media</b><span class="vtile__what mono">Evento · International College</span></div>
+        </li>
+        <li class="vtile" role="button" tabindex="0" data-reel="assets/video/sound-design.mp4" data-small data-cursor="Ver con sonido ▶" aria-label="Ver el video de rediseño de sonido con sonido">
+          <div class="vtile__frame">
+            <video muted loop playsinline preload="metadata" src="assets/video/sound-design.mp4"></video>
+            <i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i>
+            <span class="vtile__top mono"><span><i class="vtile__rec"></i>REC</span><span data-vt-tc>00:00 / 00:12</span></span>
+            <span class="vtile__play" aria-hidden="true">▶</span>
+            <span class="vtile__bar"><i></i></span>
+          </div>
+          <div class="vtile__meta"><span class="vtile__n mono">04</span><b class="vtile__name">Sound design</b><span class="vtile__what mono">Rediseño de sonido · retoque visual</span></div>
+        </li>
+      </ul>
+    </section>
+
     <!-- ============ SERVICIOS ============ -->
     <section class="services" id="hago">
       <header class="svc__head">
@@ -572,7 +623,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-  <script src="js/i18n.js?v=467f673d"></script>
-  <script src="js/main.js?v=467f673d"></script>
+  <script src="js/i18n.js?v=cf9541dc"></script>
+  <script src="js/main.js?v=cf9541dc"></script>
 </body>
 </html>
