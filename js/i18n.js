@@ -121,6 +121,8 @@
     [".step p", 4, "A formal technical foundation for what I was already doing on my own. Not completed: I took what I needed and kept building."],
     [".step p", 5, "Launched Punta del Este’s events guide in three languages, added apps and sites for judo and built my own products: a CRM and a music player. Alongside, a Business Administration course."],
     [".step p", 6, "Moving to study and train judo more often, aiming to enter the competitive circuit."],
+    [".step--cv .step__tag", 0, "All on one page"], [".step--cv h3", 0, "See the full CV"], [".step--cv p", 0, "Experience, education, languages and references. Ready to print or save as PDF."],
+    [".path__cvfix", 0, "Full CV ↗"],
     // gráfica
     // atleta y método
     [".shot__tag b", 0, "ID 073 · Manuel"],
@@ -161,6 +163,7 @@
     [".reel", "data-cursor", "Watch with sound ▶"], [".reel", "aria-label", "Watch the Eventos PDE reel with sound"],
     [".reel-modal", "aria-label", "Eventos PDE reel"],
     [".path__cv", "data-cursor", "View CV ↗"],
+    [".path__cvfix", "data-cursor", "View CV ↗"], [".step--cv", "data-cursor", "Open CV ↗"],
     [".copy", "data-cursor", "Copy"],
     [".path", "aria-label", "Journey"],
     [".work__index", "aria-label", "Projects"],

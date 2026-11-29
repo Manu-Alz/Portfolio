@@ -1034,3 +1034,26 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .footer__links { gap: .2rem 1.6rem; }
   .nav__logo { padding: .5rem 0; }
 }
+
+/* ---------- Trayectoria: el CV siempre a mano ---------- */
+/* botón fijo durante todo el recorrido horizontal, a la izquierda de la barra de progreso */
+.path__cvfix {
+  position: absolute; left: var(--pad); bottom: calc(6vh - 1.15rem); z-index: 3;
+  display: inline-flex; align-items: center; gap: .4rem; padding: .6rem 1rem; border-radius: 99px;
+  background: #fff; color: var(--blue); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase;
+  transition: background .3s, color .3s, transform .4s var(--ease-out);
+}
+.path__cvfix:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+@media (min-width: 901px) {
+  .path__head .path__cv { display: none; }
+  .path__bar { left: calc(var(--pad) + 11.5rem); }
+}
+/* última columna: cierre de la línea de tiempo */
+.step--cv { color: #fff; border-left-style: solid; }
+.step--cv .step__year { -webkit-text-stroke: 1.5px #fff; }
+.step--cv:hover .step__year { color: #fff; }
+.step--cv h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  .path__cvfix { display: none; }
+  .step--cv { display: none; } /* en celular el botón ya está junto al título */
+}
