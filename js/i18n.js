@@ -87,7 +87,7 @@
       el.insertAdjacentHTML("beforeend", "measurable goals, progress every week and every detail refined until it <em>performs</em>.");
     }],
     [".manifesto__foot p", 0, "I’m Manuel Alzugaray, an independent designer and developer based in Punta del Este, Uruguay. Since 2023 I’ve been building brands, websites and apps end to end: strategy, identity, interface, code, content and launch. I also produce and edit video, after a year of continuous content creation."],
-    [".manifesto__foot p", 1, "The other half of my life is sport. I train judo in the −73 kg category, coach strength training, and grew up in a family of high-performance athletes. That shapes how I work: clear goals, consistency and measured adjustments. I work in Spanish and English (C2)."],
+    [".manifesto__foot p", 1, "The other half of my life is sport. I train judo, coach strength training, and grew up in a family of high-performance athletes. That shapes how I work: clear goals, consistency and measured adjustments. I work in Spanish and English (C2)."],
     // trabajo
     ["#trabajo .label", 0, "(02) — Selected work"],
     [".work__head .big-title", 0, kh("Work") + '<sup class="mono" aria-hidden="true">05</sup>'], [".hero__name .sr-only", 0, "Manuel Alzugaray — Brand, web and video design &amp; development in Punta del Este, Uruguay"],
