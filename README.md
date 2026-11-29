@@ -66,3 +66,11 @@ powershell -ExecutionPolicy Bypass -File tools/build.ps1
 - **Sonido:** interruptor en la barra (y en el menú móvil), apagado por defecto. Clics suaves y ambiente de olas generados con Web Audio, sin archivos.
 - **Easter egg:** código Konami (↑ ↑ ↓ ↓ ← → ← → B A) o clic largo en el logo → marcador de judo con IPPON.
 - **Stack:** marquesina de herramientas antes de Trayectoria (`.stack` en `index.html`, y su versión en inglés en `js/i18n.js`).
+
+## Sumar un video a la galería
+
+1. El archivo va en `assets/video/` (MP4 H.264, corto y liviano: idealmente menos de 5 MB).
+2. En `index.html`, sección `#video`, copiar un `<li class="vtile">` y cambiar `data-reel` y el `src` del `<video>`, el timecode (`00:00 / 00:12`), el nombre y la descripción.
+3. Si el video es de baja resolución, dejar el atributo `data-small`: se abre en una ventana mediana en vez de grande.
+4. En `js/i18n.js`, sumar su descripción en inglés (`".vtile__what", N`) y su `aria-label`.
+5. Correr `tools/build.ps1`.
