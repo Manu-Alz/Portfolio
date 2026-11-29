@@ -219,7 +219,7 @@
       results: '<li><b>3</b><span class="mono">roles: admin, member and read-only</span></li><li><b>Live</b><span class="mono">real-time changes for the whole team</span></li><li><b>Auth</b><span class="mono">accounts and data protected per user</span></li>',
       role: "Product, design and development", challenge: "A complete multi-user product: accounts, permissions and shared data that updates itself",
       tags: ["SaaS", "Product", "Real time", "Supabase"], cta: "Open Cadence", cursor: "Open Cadence ↗",
-      alt: "Cadence sign-in screen",
+      alt: "Cadence dashboard with tasks, metrics and work status",
     },
   };
   Object.entries(CARDS).forEach(([href, c]) => {
