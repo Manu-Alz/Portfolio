@@ -1060,7 +1060,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Video: galería de edición (misma estética que el reel) ---------- */
 /* sin fondo propio: usa el de la página, así el paso a oscuro/claro es el mismo fundido que en el resto */
-.vids { padding: clamp(3rem, 6vw, 6rem) var(--pad) clamp(6rem, 10vw, 9rem); }
+.vids { padding: clamp(3rem, 6vw, 6rem) var(--pad) clamp(3rem, 4vw, 4.5rem); }
 .vids .label, .vids__intro, .vtile__what, .vtile__name { transition: color .7s var(--ease); }
 .vids__head { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1rem 3rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 .vids__head .label { grid-column: 1 / -1; margin-bottom: 0; }
@@ -1114,7 +1114,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .vids__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1.2rem; margin: 0 calc(var(--pad) * -1); padding: 1rem var(--pad) 1.5rem; scrollbar-width: none; }
   .vids__grid::-webkit-scrollbar { display: none; }
   .vtile { flex: 0 0 78%; scroll-snap-align: center; }
-  .vids { padding-bottom: 4rem; }
+  .vids { padding-bottom: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .vtile__frame { transform: none !important; } }
 
@@ -1123,3 +1123,23 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 600px) and (max-width: 900px) { .vtile { flex-basis: 46%; } }
 /* "Ver proyectos": zona táctil cómoda en tablets */
 .hero__scroll { padding: .7rem 0; }
+
+/* ---------- Video: ficha de cada pieza ----------
+   Entra palabra por palabra, como un foco que se ajusta. Mientras el clip corre,
+   el texto se enciende al ritmo del video, como un subtítulo. */
+.vtile__note { display: grid; grid-template-columns: 4.4rem 1fr; gap: .55rem 0; margin-top: 1.3rem; padding-top: 1.1rem; position: relative; }
+.vtile__rail { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--line); transform-origin: left; transition: transform 1.2s var(--ease-out), background-color .7s var(--ease); }
+.vtile__rail::before { content: ""; position: absolute; inset: 0; background: var(--blue-soft); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .3s linear; }
+.vtile__rail::after { content: ""; position: absolute; left: calc(var(--p, 0) * 100%); top: -3px; width: 1px; height: 7px; background: var(--blue-soft); transition: left .3s linear; }
+.vtile__k { font-size: .62rem; color: var(--blue-soft); padding-top: .32rem; }
+.vtile__note p { margin: 0; font-size: .95rem; line-height: 1.45; text-wrap: pretty; }
+.vtile__for { font-weight: 600; }
+.vtile__note .w { display: inline-block; opacity: .66; transition: opacity .35s linear; }
+.vtile__for .w, .vtile__note .w.is-lit { opacity: 1; }
+.js .vtile__note:not(.is-in) .vtile__rail { transform: scaleX(0); }
+.js .vtile__note:not(.is-in) .w, .js .vtile__note:not(.is-in) .vtile__k { opacity: 0; filter: blur(7px); transform: translateY(.45em); }
+.vtile__note:not(.is-set) .w, .vtile__note:not(.is-set) .vtile__k {
+  transition: opacity .7s var(--ease-out), filter .7s var(--ease-out), transform .7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 28ms + .25s);
+}
+@media (max-width: 900px) { .vtile__note { grid-template-columns: 4rem 1fr; } }

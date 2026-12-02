@@ -252,11 +252,25 @@ const T = window.T || ((es) => es);
     };
     tiles.forEach((t) => {
       const v = $("video", t), bar = $(".vtile__bar i", t), tcEl = $("[data-vt-tc]", t);
+      // ficha: el texto se parte en palabras para la entrada y para encenderse con el video
+      const note = $(".vtile__note", t);
+      $$(".vtile__for, .vtile__why", t).forEach((p) => {
+        p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" ");
+      });
+      $$(".vtile__k, .w", t).forEach((el, i) => el.style.setProperty("--i", i));
+      const words = $$(".vtile__why .w", t);
+      // termina de encenderse al 70% del clip, así se llega a leer entero
+      const light = (p) => {
+        note.style.setProperty("--p", p);
+        words.forEach((w, i) => w.classList.toggle("is-lit", p > 0 && i / words.length < p / 0.7));
+      };
+      v.addEventListener("pause", () => light(0));
       v.addEventListener("loadedmetadata", () => { if (v.paused && v.currentTime === 0) v.currentTime = Math.min(0.8, v.duration / 3); }, { once: true });
       v.addEventListener("timeupdate", () => {
         if (!v.duration) return;
         bar.style.transform = `scaleX(${v.currentTime / v.duration})`;
         tcEl.textContent = `${mmss2(v.currentTime)} / ${mmss2(v.duration)}`;
+        if (!v.paused) light(v.currentTime / v.duration);
       });
       if (fine) {
         t.addEventListener("pointerenter", () => playTile(t, true));
@@ -615,6 +629,14 @@ const T = window.T || ((es) => es);
   /* ---------- Galería de video: los clips entran escalonados ---------- */
   gsap.from(".vids__head > *", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".vids", start: "top 80%" } });
   gsap.from(".vtile", { opacity: 0, y: 60, duration: 1.2, stagger: 0.1, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".vids__grid", start: "top 88%" } });
+  // fichas: cada una entra en foco cuando aparece en pantalla, de izquierda a derecha
+  $$(".vtile").forEach((t, i) => {
+    const n = $(".vtile__note", t);
+    ScrollTrigger.create({
+      trigger: t, start: "top 62%", once: true,
+      onEnter: () => setTimeout(() => { n.classList.add("is-in"); setTimeout(() => n.classList.add("is-set"), 2000); }, i * 140),
+    });
+  });
 
   /* ---------- Tarjetas de trabajo apiladas ---------- */
   const cards = $$(".card");

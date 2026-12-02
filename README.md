@@ -72,5 +72,6 @@ powershell -ExecutionPolicy Bypass -File tools/build.ps1
 1. El archivo va en `assets/video/` (MP4 H.264, corto y liviano: idealmente menos de 5 MB).
 2. En `index.html`, sección `#video`, copiar un `<li class="vtile">` y cambiar `data-reel` y el `src` del `<video>`, el timecode (`00:00 / 00:12`), el nombre y la descripción.
 3. Si el video es de baja resolución, dejar el atributo `data-small`: se abre en una ventana mediana en vez de grande.
-4. En `js/i18n.js`, sumar su descripción en inglés (`".vtile__what", N`) y su `aria-label`.
-5. Correr `tools/build.ps1`.
+4. Completar su ficha (`.vtile__note`, con un `id` propio que coincida con el `aria-describedby` del `<li>`): para quién fue y por qué. La animación (entrada y texto que se enciende con el video) sale sola.
+5. En `js/i18n.js`, sumar sus textos en inglés (`.vtile__what`, `.vtile__for`, `.vtile__why` con su posición, y otro par en la lista de `.vtile__k`) y su `aria-label`.
+6. Correr `tools/build.ps1`.
