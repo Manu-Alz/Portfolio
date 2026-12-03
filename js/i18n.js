@@ -101,7 +101,7 @@
     [".vtile__what", 0, "Brand reel · shooting, editing and motion"], [".vtile__what", 1, "Summer drop · editing"],
     [".vtile__what", 2, "Contest · editing"], [".vtile__what", 3, "Sound redesign · visual touch-ups"],
     ...["For", "Why", "For", "Why", "For", "Why", "Focus", "Why"].map((t, i) => [".vtile__k", i, t]),
-    [".vtile__for", 0, "Eventos PDE, my own platform."], [".vtile__why", 0, "To show Punta del Este in thirteen seconds and introduce the site that gathers everything going on in the city."],
+    [".vtile__for", 0, "Eventos PDE."], [".vtile__why", 0, "To show Punta del Este in thirteen seconds and introduce the site that gathers everything going on in the city."],
     [".vtile__for", 1, "Onze, a Swiss clothing brand."], [".vtile__why", 1, "To launch their summer collection with a short piece that sells the mood of the season before the garment."],
     [".vtile__for", 2, "International College."], [".vtile__why", 2, "To give their mixed-media contest an image, with a video made like the technique itself: layers, cut-outs and textures."],
     [".vtile__for", 3, "Sound first, picture second."], [".vtile__why", 3, "To redesign the audio so the scene feels different, with visual touch-ups to support it."],
