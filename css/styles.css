@@ -1203,7 +1203,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .has-modes .mpanel { grid-area: 1 / 1; min-width: 0; margin: 0; }
 .has-modes .mpanel:not(.is-active) { visibility: hidden; pointer-events: none; }
 /* cambio de modo: obturador que se cierra y se abre */
-.mshutter { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: #000; clip-path: inset(50% 0 50% 0); }
+.has-modes .mpanel.is-leaving { visibility: visible; }
 .mstage { position: relative; }
 @media (max-width: 600px) {
   .mtabs { gap: 1.6rem; font-size: .72rem; }
@@ -1304,3 +1304,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .work__track .card__link:focus-visible { outline: none; }
 .work__track .card__link:focus-visible .card__title, .work__track .card__link:focus-visible .card__cta { color: var(--blue); }
 .work__track .card__link:focus-visible .card__media::after { opacity: 1; transform: scale(1); }
+/* tablet vertical: la portada es muy alta; la frase crece para llenar mejor el espacio */
+@media (orientation: portrait) and (min-width: 600px) {
+  .hero__intro { font-size: clamp(2rem, 6vw, 3.4rem); }
+}

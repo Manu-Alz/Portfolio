@@ -18,6 +18,8 @@ const T = window.T || ((es) => es);
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // la página siempre arranca arriba (la precarga y las secciones fijas cuentan con eso)
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
   /* ---------- Reloj de Uruguay ---------- */
   const fmt = new Intl.DateTimeFormat(window.LANG === "en" ? "en-US" : "es-UY", { hour: "2-digit", minute: "2-digit", timeZone: "America/Montevideo" });
@@ -339,17 +341,24 @@ const T = window.T || ((es) => es);
       $$(".vtile", msec).forEach((t) => { t.classList.remove("is-on"); $("video", t).pause(); });
       const swap = () => { prev.classList.remove("is-active"); next.classList.add("is-active"); };
       if (!window.gsap || reduce) return swap();
-      // obturador: se cierra sobre el modo actual y se abre en el nuevo
+      // como el dial de modos de una cámara: todo corre hacia el lado del modo elegido.
+      // Lo que sale se desenfoca y se va; lo que entra se abre en su marco desde ese lado y hace foco.
       busy = true;
-      const sh = document.createElement("i");
-      sh.className = "mshutter";
-      stage.appendChild(sh);
-      gsap.timeline({ onComplete: () => { sh.remove(); busy = false; } })
-        .to(sh, { clipPath: "inset(0% 0 0% 0)", duration: 0.32, ease: "power3.in" })
-        .add(swap)
-        .fromTo($$(".vtile, .afi", next), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, ease: "expo.out", clearProps: "opacity,transform" }, "+=0.02")
-        .to(sh, { clipPath: "inset(50% 0 50% 0)", duration: 0.5, ease: "expo.out" }, "<");
       if (next.id === "mp-video") $$(".vtile__note", next).forEach((n) => n.classList.add("is-in", "is-set"));
+      const dir = tabs.indexOf(tab) > tabs.indexOf($("#" + prev.getAttribute("aria-labelledby"))) ? 1 : -1;
+      const outItems = $$(".vtile, .afi", prev), inItems = $$(".vtile, .afi", next);
+      const inFrames = $$(".vtile__frame, .afi__frame", next), inMedia = $$(".vtile__frame video, .afi__frame img", next);
+      if (dir < 0) { outItems.reverse(); inItems.reverse(); inFrames.reverse(); inMedia.reverse(); }
+      const inText = $$(".mpanel__cap", next).concat(inItems.flatMap((it) => $$(".vtile__meta, .afi__meta, .vtile__note", it)));
+      prev.classList.add("is-leaving");
+      swap();
+      gsap.timeline({ onComplete: () => { prev.classList.remove("is-leaving"); gsap.set([...outItems, ...$$(".mpanel__cap", prev)], { clearProps: "all" }); busy = false; } })
+        .to($(".mpanel__cap", prev), { opacity: 0, duration: 0.25 }, 0)
+        .to(outItems, { x: -dir * 70, opacity: 0, filter: "blur(8px)", duration: 0.45, stagger: 0.035, ease: "power2.in" }, 0)
+        .fromTo(inItems, { x: dir * 90 }, { x: 0, duration: 1.1, stagger: 0.07, ease: "expo.out", clearProps: "transform" }, 0.28)
+        .fromTo(inFrames, { clipPath: dir > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95, stagger: 0.07, ease: "expo.inOut", clearProps: "clipPath" }, 0.22)
+        .fromTo(inMedia, { scale: 1.3, filter: "blur(10px)" }, { scale: 1, filter: "blur(0px)", duration: 1.2, stagger: 0.07, ease: "expo.out", clearProps: "transform,filter" }, 0.3)
+        .fromTo(inText, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.03, ease: "power3.out", clearProps: "opacity,transform" }, 0.55);
     };
     tabs.forEach((t) => t.addEventListener("click", () => setMode(t)));
     mtabs.addEventListener("keydown", (e) => {
@@ -378,7 +387,8 @@ const T = window.T || ((es) => es);
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  // ScrollTrigger vuelve a poner scrollRestoration en "auto" al recalcular: así queda en "manual"
+  ScrollTrigger.clearScrollMemory("manual");
   scrollTo(0, 0);
 
   /* ---------- Scroll suave ---------- */
@@ -928,6 +938,7 @@ function fitAll() {
     const w = ks.reduce((s, k) => s + k.getBoundingClientRect().width, 0);
     const cs = getComputedStyle(el.parentElement);
     const avail = el.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    el.style.fontSize = Math.min(100 * (avail / w) * 0.9, innerHeight * 0.62) + "px";
+    // en ventanas bajas (laptop chica, celular acostado) el nombre no puede tapar la franja de abajo
+    el.style.fontSize = Math.min(100 * (avail / w) * 0.9, innerHeight * (innerHeight < 720 ? 0.37 : 0.62)) + "px";
   });
 }
