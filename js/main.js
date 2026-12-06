@@ -668,25 +668,43 @@ const T = window.T || ((es) => es);
   gsap.from(".afis__head > :not(.label)", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".afis", start: "top 80%" } });
   gsap.from(".afi", { opacity: 0, y: 70, duration: 1.2, stagger: 0.09, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".afis__grid", start: "top 88%" } });
 
-  /* ---------- Trabajo: galería horizontal ---------- */
-  // escritorio: la galería se fija y el scroll vertical la mueve de costado. Celular: se desliza con el dedo.
+  /* ---------- Trabajo: galería editorial horizontal ---------- */
+  // escritorio: la sección se fija y el scroll vertical la mueve de costado. Celular: se desliza con el dedo.
   const wrail = $(".work__rail"), wtrack = $(".work__track");
   const cards = $$(".work__track .card");
-  const wcount = $(".work__count b"), wbar = $(".work__bar i");
+  const wcount = $(".work__count b"), wbar = $(".work__bar i"), wname = $(".work__name");
+  const names = cards.map((c) => $(".card__title", c).textContent.trim());
+  let wcur = -1;
   const setHud = (p) => {
     if (wbar) wbar.style.setProperty("--p", p.toFixed(3));
-    if (wcount) wcount.textContent = String(Math.round(p * (cards.length - 1)) + 1).padStart(2, "0");
+    const i = Math.round(p * (cards.length - 1));
+    if (i === wcur) return;
+    wcur = i;
+    if (wcount) wcount.textContent = String(i + 1).padStart(2, "0");
+    if (wname) gsap.fromTo(wname, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: "expo.out", onStart: () => (wname.textContent = names[i]) });
   };
   const mm = gsap.matchMedia();
   if (wtrack) {
     if (wcount) wcount.parentNode.lastChild.textContent = " / " + String(cards.length).padStart(2, "0"); // total automático
     mm.add("(min-width: 901px)", () => {
       const dist = () => Math.max(0, wtrack.scrollWidth - wrail.clientWidth);
-      gsap.to(wtrack, {
+      const move = gsap.to(wtrack, {
         x: () => -dist(), ease: "none",
-        scrollTrigger: { trigger: wrail, start: "top top", end: () => "+=" + dist() * 0.5, pin: true, refreshPriority: 2, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (st) => setHud(st.progress) },
+        scrollTrigger: { trigger: wrail, start: "top top", end: () => "+=" + dist() * 0.6, pin: true, refreshPriority: 2, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (st) => setHud(st.progress) },
       });
-      gsap.from(cards, { x: 160, opacity: 0, duration: 1.4, stagger: 0.08, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: wrail, start: "top 85%" } });
+      cards.forEach((card) => {
+        const media = $(".card__media", card), img = $(".card__media > img", card), title = $(".card__title", card);
+        const ca = { trigger: card, containerAnimation: move, scrub: true };
+        // la captura se abre desde la derecha al entrar
+        gsap.fromTo(media, { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out", scrollTrigger: { ...ca, start: "left 105%", end: "left 55%" } });
+        // dentro del marco, la imagen corre más lento que la tarjeta
+        if (img) gsap.fromTo(img, { xPercent: -6, scale: 1.14 }, { xPercent: 6, scale: 1.14, ease: "none", scrollTrigger: { ...ca, start: "left right", end: "right left" } });
+        // el título va a otra velocidad: profundidad
+        gsap.fromTo(title, { x: () => innerWidth * 0.08 }, { x: () => -innerWidth * 0.04, ease: "none", scrollTrigger: { ...ca, start: "left right", end: "right left" } });
+      });
+      // entrada de lo que ya se ve al llegar
+      gsap.from($(".card__media", cards[0]), { clipPath: "inset(0% 0% 100% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: wrail, start: "top 70%" } });
+      gsap.from($$(".card__title, .card__info", cards[0]), { yPercent: 40, opacity: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: wrail, start: "top 60%" } });
     });
     mm.add("(max-width: 900px)", () => {
       const onScroll = () => setHud(wtrack.scrollLeft / Math.max(1, wtrack.scrollWidth - wtrack.clientWidth));
