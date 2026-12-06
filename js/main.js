@@ -280,7 +280,7 @@ const T = window.T || ((es) => es);
       t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openReel(t, e); });
     });
     if (!fine && tiles.length) {
-      const io = new IntersectionObserver((ens) => ens.forEach((en) => playTile(en.target, en.intersectionRatio > 0.75)), { threshold: [0, 0.75, 1] });
+      const io = new IntersectionObserver((ens) => ens.forEach((en) => playTile(en.target, en.intersectionRatio > 0.75 && !en.target.closest(".has-modes .mpanel:not(.is-active)"))), { threshold: [0, 0.75, 1] });
       tiles.forEach((t) => io.observe(t));
     }
     $(".reel-modal__close").addEventListener("click", closeReel);
@@ -313,6 +313,59 @@ const T = window.T || ((es) => es);
     });
     pmod.addEventListener("click", closePoster);
     addEventListener("keydown", (e) => { if (e.key === "Escape") closePoster(); });
+  }
+
+  /* ---------- Imagen: selector de modo Video / Afiches ---------- */
+  const msec = $(".mtabs") && $(".mtabs").closest("section");
+  if (msec) {
+    const mtabs = $(".mtabs", msec), tabs = $$(".mtab", msec), ind = $(".mtabs__ind", msec), stage = $(".mstage", msec);
+    msec.classList.add("has-modes");
+    const placeInd = () => {
+      const t = $(".mtab.is-active", msec);
+      ind.style.setProperty("--x", t.offsetLeft + "px");
+      ind.style.setProperty("--w", t.offsetWidth + "px");
+    };
+    let busy = false;
+    const setMode = (tab, focus) => {
+      if (tab.classList.contains("is-active") || busy) return;
+      const next = $("#" + tab.getAttribute("aria-controls")), prev = $(".mpanel.is-active", msec);
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      });
+      if (focus) tab.focus();
+      mtabs.dataset.mode = tab.id === "mt-foto" ? "foto" : "video";
+      placeInd();
+      $$(".vtile", msec).forEach((t) => { t.classList.remove("is-on"); $("video", t).pause(); });
+      const swap = () => { prev.classList.remove("is-active"); next.classList.add("is-active"); };
+      if (!window.gsap || reduce) return swap();
+      // obturador: se cierra sobre el modo actual y se abre en el nuevo
+      busy = true;
+      const sh = document.createElement("i");
+      sh.className = "mshutter";
+      stage.appendChild(sh);
+      gsap.timeline({ onComplete: () => { sh.remove(); busy = false; } })
+        .to(sh, { clipPath: "inset(0% 0 0% 0)", duration: 0.32, ease: "power3.in" })
+        .add(swap)
+        .fromTo($$(".vtile, .afi", next), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, ease: "expo.out", clearProps: "opacity,transform" }, "+=0.02")
+        .to(sh, { clipPath: "inset(50% 0 50% 0)", duration: 0.5, ease: "expo.out" }, "<");
+      if (next.id === "mp-video") $$(".vtile__note", next).forEach((n) => n.classList.add("is-in", "is-set"));
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => setMode(t)));
+    mtabs.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      setMode(tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+    });
+    placeInd();
+    addEventListener("resize", placeInd);
+    document.fonts && document.fonts.ready.then(placeInd);
+    // un link a #afiches abre directamente ese modo
+    const fromHash = () => { if (location.hash === "#afiches") { busy = false; setMode($("#mt-foto")); } };
+    fromHash();
+    addEventListener("hashchange", fromHash);
   }
 
   /* ---------- Sin librerías o con "reducir movimiento": todo visible ---------- */
@@ -664,9 +717,8 @@ const T = window.T || ((es) => es);
     });
   });
 
-  /* ---------- Afiches: entran escalonados ---------- */
-  gsap.from(".afis__head > :not(.label)", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".afis", start: "top 80%" } });
-  gsap.from(".afi", { opacity: 0, y: 70, duration: 1.2, stagger: 0.09, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".afis__grid", start: "top 88%" } });
+  /* ---------- Selector de modo: entra con la sección (los afiches entran al elegir su modo) ---------- */
+  gsap.from(".mtabs", { opacity: 0, y: 20, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".mtabs", start: "top 88%" } });
 
   /* ---------- Trabajo: galería editorial horizontal ---------- */
   // escritorio: la sección se fija y el scroll vertical la mueve de costado. Celular: se desliza con el dedo.
@@ -687,7 +739,12 @@ const T = window.T || ((es) => es);
   const mm = gsap.matchMedia();
   if (wtrack) {
     if (wcount) wcount.parentNode.lastChild.textContent = " / " + String(cards.length).padStart(2, "0"); // total automático
-    mm.add("(min-width: 901px)", () => {
+    // se fija y avanza de costado en pantallas grandes y en cualquier ventana con mouse o trackpad
+    // (si no es demasiado baja). En pantallas táctiles chicas se desliza con el dedo.
+    const PIN = "(min-width: 901px) and (min-height: 480px), (hover: hover) and (pointer: fine) and (min-height: 480px)";
+    const wsec = $(".work");
+    mm.add(PIN, () => {
+      wsec.classList.add("work--pin");
       const dist = () => Math.max(0, wtrack.scrollWidth - wrail.clientWidth);
       const move = gsap.to(wtrack, {
         x: () => -dist(), ease: "none",
@@ -706,12 +763,19 @@ const T = window.T || ((es) => es);
       // entrada de lo que ya se ve al llegar
       gsap.from($(".card__media", cards[0]), { clipPath: "inset(0% 0% 100% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: wrail, start: "top 70%" } });
       gsap.from($$(".card__title, .card__info", cards[0]), { yPercent: 40, opacity: 0, duration: 1.2, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: wrail, start: "top 60%" } });
+      // con teclado: al enfocar una tarjeta que está fuera de cuadro, el scroll la trae
+      const onFocus = (e) => {
+        const card = e.target.closest(".card"), st = move.scrollTrigger, d = dist();
+        if (!card || !st || !d) return;
+        const x = Math.min(d, Math.max(0, card.offsetLeft - parseFloat(getComputedStyle(wtrack).paddingLeft)));
+        const y = st.start + (st.end - st.start) * (x / d);
+        window.__lenis ? window.__lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
+      };
+      wtrack.addEventListener("focusin", onFocus);
+      return () => { wsec.classList.remove("work--pin"); wtrack.removeEventListener("focusin", onFocus); };
     });
-    mm.add("(max-width: 900px)", () => {
-      const onScroll = () => setHud(wtrack.scrollLeft / Math.max(1, wtrack.scrollWidth - wtrack.clientWidth));
-      wtrack.addEventListener("scroll", onScroll, { passive: true });
-      return () => wtrack.removeEventListener("scroll", onScroll);
-    });
+    // modo deslizable: el pie sigue a la fila (en modo fijo la fila no scrollea, así que no dispara)
+    wtrack.addEventListener("scroll", () => setHud(wtrack.scrollLeft / Math.max(1, wtrack.scrollWidth - wtrack.clientWidth)), { passive: true });
     // índice (celular): además de bajar a la sección, desliza hasta la tarjeta
     $$(".work__index a").forEach((a) => a.addEventListener("click", () => {
       const card = $(a.getAttribute("href"));
@@ -796,7 +860,7 @@ const T = window.T || ((es) => es);
   }
 
   /* ---------- Indicador de sección (abajo a la izquierda) ---------- */
-  const sects = [["inicio", "00", T("Inicio", "Home")], ["sobre", "01", T("Sobre mí", "About")], ["trabajo", "02", T("Trabajo", "Work")], ["video", "02", T("Video", "Video")], ["hago", "03", T("Servicios", "Services")],
+  const sects = [["inicio", "00", T("Inicio", "Home")], ["sobre", "01", T("Sobre mí", "About")], ["trabajo", "02", T("Trabajo", "Work")], ["video", "02", T("Imagen", "Image")], ["hago", "03", T("Servicios", "Services")],
     ["trayectoria", "04", T("Trayectoria", "Journey")], ["atleta", "05", T("Método", "Method")], ["contacto", "06", T("Contacto", "Contact")]];
   const sN = $(".sect__n"), sT = $(".sect__t");
   let curSect = "inicio";
@@ -843,12 +907,13 @@ const T = window.T || ((es) => es);
   /* ---------- Ajustes al cambiar tamaño ---------- */
   // en celular la barra del navegador aparece/desaparece y dispara "resize":
   // solo recalculamos si cambió el ancho (rotación o ventana nueva), así no salta el scroll
-  let rz, lastW = innerWidth;
+  // en computadora también cuenta el alto: las secciones fijas dependen de él
+  let rz, lastW = innerWidth, lastH = innerHeight;
   addEventListener("resize", () => {
     clearTimeout(rz);
     rz = setTimeout(() => {
-      if (Math.abs(innerWidth - lastW) < 2) return;
-      lastW = innerWidth;
+      if (Math.abs(innerWidth - lastW) < 2 && (!fine || Math.abs(innerHeight - lastH) < 2)) return;
+      lastW = innerWidth; lastH = innerHeight;
       fitAll(); ScrollTrigger.refresh();
     }, 180);
   });

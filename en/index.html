@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=502d8604">
+  <link rel="stylesheet" href="../css/styles.css?v=2a5aae00">
   <script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('quickLoad')){d.classList.add('is-quick');}}catch(e){}setTimeout(function(){if(!window.gsap){d.classList.remove('js','is-quick');}},4000);})(document.documentElement);</script>
 </head>
 <body style="">
@@ -308,13 +308,22 @@
       </div>
     </section>
 
-    <!-- ============ VIDEO (galería de edición) ============ -->
+    <!-- ============ IMAGEN: video y afiches en una sección, con selector de modo como en una cámara ============ -->
     <section class="vids" id="video" data-theme="dark" aria-labelledby="vids-t">
       <header class="vids__head">
-        <p class="label mono">(Video) — Editing &amp; motion</p>
-        <h2 class="vids__t" id="vids-t">Video pieces for <em>brands</em> and events.</h2>
-        <p class="vids__intro">Editing, rhythm, colour and sound. Each piece previews in miniature; tap it to watch with sound.</p>
+        <p class="label mono">(Image) — Video &amp; posters</p>
+        <h2 class="vids__t" id="vids-t">Image in <em>motion</em> and at rest.</h2>
+        <p class="vids__intro">Video pieces for brands and events, and a series of photographic posters. Pick the mode, like on a camera.</p>
       </header>
+      <div class="mtabs mono" role="tablist" aria-label="Mode" data-mode="video">
+        <button class="mtab is-active" type="button" role="tab" id="mt-video" aria-selected="true" aria-controls="mp-video"><i class="mtab__rec" aria-hidden="true"></i><span class="mtab__t">Video</span><sup>04</sup></button>
+        <button class="mtab" type="button" role="tab" id="mt-foto" aria-selected="false" aria-controls="afiches" tabindex="-1"><i class="mtab__sq" aria-hidden="true"></i><span class="mtab__t">Posters</span><sup>05</sup></button>
+        <span class="mtabs__ind" aria-hidden="true"></span>
+        <span class="mtabs__read" aria-hidden="true"><span data-mode="video">4K · 24 FPS · 1/50</span><span data-mode="foto">ISO 100 · f/2.8 · 1/250</span></span>
+      </div>
+      <div class="mstage">
+      <div class="mpanel is-active" id="mp-video" role="tabpanel" aria-labelledby="mt-video">
+      <p class="mpanel__cap mono">Editing, rhythm, colour and sound · hover to preview, tap for sound</p>
       <ul class="vids__grid">
         <li class="vtile" role="button" tabindex="0" data-reel="../assets/work/eventos-reel.mp4" data-cursor="Watch with sound ▶" aria-describedby="vnote-1" aria-label="Watch the Eventos PDE reel with sound">
           <div class="vtile__frame">
@@ -377,15 +386,9 @@
           </div>
         </li>
       </ul>
-    </section>
-
-    <!-- ============ AFICHES (serie fotográfica) ============ -->
-    <section class="afis" id="afiches" data-theme="dark" aria-labelledby="afis-t">
-      <header class="vids__head afis__head">
-        <p class="label mono">(Posters) — Photo series</p>
-        <h2 class="vids__t" id="afis-t">One photo, one <em>word</em>.</h2>
-        <p class="vids__intro">A poster series: photography, type and print texture. Tap one to see it in full.</p>
-      </header>
+      </div>
+      <div class="mpanel afis" id="afiches" role="tabpanel" aria-labelledby="mt-foto">
+      <p class="mpanel__cap mono">Series: one photo, one word · photography, type and print texture</p>
       <ul class="afis__grid">
         <li class="afi" role="button" tabindex="0" data-full="../assets/posters/sur-1400.jpg" data-cursor="View poster ↗" aria-label="View the Sur poster in full">
           <div class="afi__frame"><img src="../assets/posters/sur-600.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Sur poster: a gaucho on horseback in the snow facing the Andes, with the word SUR in yellow across the blue sky."><i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i></div>
@@ -408,6 +411,8 @@
           <div class="afi__meta"><span class="vtile__n mono">05</span><b class="vtile__name">Swell</b><span class="vtile__what mono">Surf · underwater</span></div>
         </li>
       </ul>
+      </div>
+      </div>
     </section>
 
     <!-- ============ SERVICIOS ============ -->
@@ -650,8 +655,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-  <script src="../js/i18n.js?v=502d8604"></script>
-  <script src="../js/main.js?v=502d8604"></script>
+  <script src="../js/i18n.js?v=2a5aae00"></script>
+  <script src="../js/main.js?v=2a5aae00"></script>
 
 
 </body></html>
