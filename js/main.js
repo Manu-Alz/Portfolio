@@ -289,67 +289,6 @@ const T = window.T || ((es) => es);
   }
 
 
-  /* ---------- Trabajo: filas de "más proyectos" que se despliegan ---------- */
-  // la fila cerrada se abre al tocarla (no navega); ya abierta, la captura y el botón llevan al sitio
-  const rows = $$(".card--row");
-  if (rows.length) {
-    const cnt = $(".work__more-h span:last-child");
-    if (cnt) cnt.textContent = String(rows.length).padStart(2, "0");
-    const en = document.documentElement.lang.startsWith("en");
-    const setRow = (row, open) => {
-      row.classList.toggle("is-open", open);
-      $(".card__link", row).setAttribute("aria-expanded", open);
-      $(".card__meta", row).dataset.cursor = open ? (en ? "Close ×" : "Cerrar ×") : (en ? "See more +" : "Ver más +");
-      setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 850);
-    };
-    rows.forEach((row) => {
-      const link = $(".card__link", row);
-      link.setAttribute("aria-expanded", "false");
-      $(".card__meta", row).dataset.cursor = en ? "See more +" : "Ver más +";
-      link.addEventListener("click", (e) => {
-        if (row.classList.contains("is-open") && !e.target.closest(".card__meta")) return; // abierta: el link funciona
-        e.preventDefault();
-        const open = !row.classList.contains("is-open");
-        rows.forEach((r) => r !== row && r.classList.contains("is-open") && setRow(r, false)); // una abierta a la vez
-        setRow(row, open);
-        peek && peek.classList.remove("is-on");
-      });
-    });
-    // desde el índice de arriba: baja a la fila y la abre
-    $$('.work__index a').forEach((a) => {
-      const row = rows.find((r) => "#" + r.id === a.getAttribute("href"));
-      if (!row) return;
-      a.addEventListener("click", () => {
-        rows.forEach((r) => r !== row && r.classList.contains("is-open") && setRow(r, false));
-        if (!row.classList.contains("is-open")) setRow(row, true);
-        // el despliegue mueve la página: al terminar, se vuelve a acomodar sobre la fila
-        setTimeout(() => (window.__lenis ? window.__lenis.scrollTo(row, { offset: -76, duration: 0.8 }) : row.scrollIntoView({ behavior: "smooth" })), 850);
-      });
-    });
-    // vista previa que sigue al mouse
-    let peek = null;
-    if (fine) {
-      peek = document.createElement("div");
-      peek.className = "work__peek"; peek.setAttribute("aria-hidden", "true");
-      peek.innerHTML = "<img alt=''>";
-      document.body.appendChild(peek);
-      const pimg = $("img", peek);
-      rows.forEach((row) => {
-        const src = $(".card__media > img", row);
-        $(".card__meta", row).addEventListener("pointerenter", () => {
-          if (row.classList.contains("is-open") || !src) return;
-          pimg.src = src.currentSrc || src.src; peek.classList.add("is-on");
-        });
-        $(".card__meta", row).addEventListener("pointerleave", () => peek.classList.remove("is-on"));
-      });
-      addEventListener("pointermove", (e) => {
-        if (!peek.classList.contains("is-on")) return;
-        peek.style.setProperty("--x", `${e.clientX + 28}px`);
-        peek.style.setProperty("--y", `${e.clientY - peek.offsetHeight / 2}px`);
-      }, { passive: true });
-    }
-  }
-
   /* ---------- Afiches: se abren en grande ---------- */
   const pmod = $(".poster-modal");
   if (pmod) {
@@ -729,33 +668,37 @@ const T = window.T || ((es) => es);
   gsap.from(".afis__head > :not(.label)", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".afis", start: "top 80%" } });
   gsap.from(".afi", { opacity: 0, y: 70, duration: 1.2, stagger: 0.09, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".afis__grid", start: "top 88%" } });
 
-  /* ---------- Tarjetas de trabajo apiladas ---------- */
-  const cards = $$(".card:not(.card--row)"); // las filas de "más proyectos" no se apilan
-  cards.forEach((card, i) => {
-    const img = $(".card__media > img", card); // solo la captura principal (no la miniatura del reel)
-    gsap.fromTo($(".card__media", card), { clipPath: "inset(18% 10% 18% 10% round 24px)" }, {
-      clipPath: "inset(0% 0% 0% 0% round 10px)", ease: "power2.out",
-      scrollTrigger: { trigger: card, start: "top 92%", end: "top 30%", scrub: 0.6 },
-    });
-    // parallax solo dentro del alto que sobra (la captura nunca deja un hueco ni pierde los costados)
-    if (img) gsap.fromTo(img, { yPercent: -9 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from($$(".card__meta > *, .card__info > *", card), {
-      opacity: 0, y: 30, duration: 1, stagger: 0.06, ease: "expo.out",
-      scrollTrigger: { trigger: card, start: "top 75%" },
-    });
-  });
-  // el apilado solo en pantallas anchas; matchMedia lo arma/desarma si cambia el tamaño
+  /* ---------- Trabajo: galería horizontal ---------- */
+  // escritorio: la galería se fija y el scroll vertical la mueve de costado. Celular: se desliza con el dedo.
+  const wrail = $(".work__rail"), wtrack = $(".work__track");
+  const cards = $$(".work__track .card");
+  const wcount = $(".work__count b"), wbar = $(".work__bar i");
+  const setHud = (p) => {
+    if (wbar) wbar.style.setProperty("--p", p.toFixed(3));
+    if (wcount) wcount.textContent = String(Math.round(p * (cards.length - 1)) + 1).padStart(2, "0");
+  };
   const mm = gsap.matchMedia();
-  mm.add("(min-width: 900px)", () => {
-    cards.forEach((card, i) => {
-      const next = cards[i + 1];
-      if (!next) return;
-      gsap.to(card, {
-        scale: 0.9 + i * 0.012, opacity: 0.35, ease: "none",
-        scrollTrigger: { trigger: next, start: "top bottom", end: "top 15%", scrub: true },
+  if (wtrack) {
+    if (wcount) wcount.parentNode.lastChild.textContent = " / " + String(cards.length).padStart(2, "0"); // total automático
+    mm.add("(min-width: 901px)", () => {
+      const dist = () => Math.max(0, wtrack.scrollWidth - wrail.clientWidth);
+      gsap.to(wtrack, {
+        x: () => -dist(), ease: "none",
+        scrollTrigger: { trigger: wrail, start: "top top", end: () => "+=" + dist() * 0.5, pin: true, refreshPriority: 2, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (st) => setHud(st.progress) },
       });
+      gsap.from(cards, { x: 160, opacity: 0, duration: 1.4, stagger: 0.08, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: wrail, start: "top 85%" } });
     });
-  });
+    mm.add("(max-width: 900px)", () => {
+      const onScroll = () => setHud(wtrack.scrollLeft / Math.max(1, wtrack.scrollWidth - wtrack.clientWidth));
+      wtrack.addEventListener("scroll", onScroll, { passive: true });
+      return () => wtrack.removeEventListener("scroll", onScroll);
+    });
+    // índice (celular): además de bajar a la sección, desliza hasta la tarjeta
+    $$(".work__index a").forEach((a) => a.addEventListener("click", () => {
+      const card = $(a.getAttribute("href"));
+      if (card && wtrack.scrollWidth > wtrack.clientWidth) wtrack.scrollTo({ left: card.offsetLeft - parseFloat(getComputedStyle(wtrack).paddingLeft), behavior: "smooth" });
+    }));
+  }
 
   /* ---------- Números ---------- */
   // cada dígito es una columna 0-9 (dos vueltas) que rueda hasta su valor

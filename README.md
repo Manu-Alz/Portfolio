@@ -10,7 +10,7 @@ Si esas librerías no cargan o el sistema pide "reducir movimiento", la página 
 
 - `index.html`: todo el contenido (proyectos, servicios, atleta, contacto).
 - `css/styles.css`: estilos. Colores en `:root` (papel `#ECE9E2`, tinta `#0E0E0E`, azul judogi `#2742FF`).
-- `js/main.js`: precarga, tipografía cinética (las letras se estiran hacia el cursor), tarjetas apiladas, foto que se expande, olas en canvas, cursor y botón magnético.
+- `js/main.js`: precarga, tipografía cinética (las letras se estiran hacia el cursor), galería horizontal de proyectos, foto que se expande, olas en canvas, cursor y botón magnético.
 - `assets/`: mi foto, la del gimnasio y capturas de cada proyecto (`assets/work/`).
 
 ## Cambios comunes
@@ -23,7 +23,7 @@ Si esas librerías no cargan o el sistema pide "reducir movimiento", la página 
 Un proyecto aparece en varios lugares. Al sumar uno, revisar todos:
 
 1. **Captura** en `assets/work/` (JPG, ~1600 px de ancho, recortada arriba).
-2. **Trabajo** (`index.html`, `#trabajo`): copiar un `<article class="card card--row">` dentro de `.work__more` ("Más proyectos") y cambiar número (`card__num`), título, año, link, captura, texto, `card__results`, `card__facts` (Rol / Desafío) y `tags`. Entra como fila del índice: se despliega al tocarla, muestra la captura al pasar el mouse y el contador de "Más proyectos" se actualiza solo. Para que un proyecto sea **destacado** (tarjeta grande apilada), moverlo a `.work__stack`, sacarle `card--row` y ponerle `style="--i:N"` con su posición. Conviene no tener más de dos o tres destacados, así la sección no se alarga.
+2. **Trabajo** (`index.html`, `#trabajo`): copiar un `<article class="card">` dentro de `.work__track` (la galería horizontal) y cambiar número (`card__num`), título, año, link, captura, texto, `card__results`, `card__facts` (Rol / Desafío) y `tags`. El orden en el HTML es el orden de la galería. El recorrido lateral se calcula solo, igual que el total del contador (`01 / 06`).
 3. **Índice y contador**: sumar el proyecto al índice `.work__index` (con un `id` en su `<article>`, por ejemplo `id="p-nuevo"`) y subir el contador del título "Trabajo" (`<sup class="mono">05</sup>` en `index.html` y en la línea `kh("Work")` de `js/i18n.js`) → nueva cantidad.
 4. **Trayectoria**: si es un hito, sumarlo o mencionarlo en el `article.step` del año.
 5. **Servicios / capacidades**: si suma un servicio nuevo (por ejemplo, apps o CRM), agregarlo a la lista de capacidades.

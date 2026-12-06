@@ -89,7 +89,7 @@
     [".manifesto__foot p", 0, "I’m Manuel Alzugaray, an independent designer and developer based in Punta del Este, Uruguay. Since 2023 I’ve been building brands, websites and apps end to end: strategy, identity, interface, code, content and launch. I also produce and edit video, after a year of continuous content creation."],
     [".manifesto__foot p", 1, "The other half of my life is sport. I train judo, coach strength training, and grew up in a family of high-performance athletes. That shapes how I work: clear goals, consistency and measured adjustments. I work in Spanish and English (C2)."],
     // trabajo
-    ["#trabajo .label", 0, "(02) — Selected work"], [".work__more-h span", 0, "More projects"],
+    ["#trabajo .label", 0, "(02) — Selected work"],
     [".work__head .big-title", 0, kh("Work") + '<sup class="mono" aria-hidden="true">06</sup>'], [".hero__name .sr-only", 0, "Manuel Alzugaray — Brand, web and video design &amp; development in Punta del Este, Uruguay"],
     [".work__intro", 0, "Own and client projects, from idea to launch. Each one treated as a product: with a goal, an audience and something to improve next."],
     [".reel__play span", 0, "Watch with sound"], [".reel__top > span", 0, "<i class=\"reel__rec\"></i>REC · Eventos PDE reel"],
