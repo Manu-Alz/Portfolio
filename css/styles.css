@@ -1198,7 +1198,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .work__track .card__year { grid-area: year; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding-bottom: .7rem; }
 .work__track .card__media { grid-area: media; aspect-ratio: 16 / 10; border-radius: 4px; background: #d9d5cc; }
 .work__track .card__media > img { height: 100%; aspect-ratio: auto; transform-origin: 50% 50%; transition: none; }
-.work__track .card__media--reel .card__pip { display: none; }
 /* esquinas de visor que se cierran sobre la captura al pasar el mouse */
 .work__track .card__media::after {
   content: ""; position: absolute; inset: 12px; z-index: 2; pointer-events: none; opacity: 0;
@@ -1258,4 +1257,41 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .work__track .card__info > p { grid-row: auto; }
   .work__track .card__cta { justify-self: start; margin-top: .6rem; }
   .work__hint, .work__name { display: none; }
+}
+
+/* ---------- Trabajo: variantes para comparar (?trabajo=b / ?trabajo=c) ----------
+   A (por defecto): galería horizontal. B: un proyecto por pantalla. C: grilla editorial asimétrica.
+   En celular las tres usan la galería que se desliza con el dedo. */
+@media (min-width: 901px) {
+  /* B: un proyecto a la vez; el siguiente se abre encima */
+  .work--b .work__track { display: block; position: relative; width: auto; padding: 0; gap: 0; }
+  .work--b .work__track .card, .work--b .work__track .card:nth-child(even) { position: absolute; inset: 0 var(--pad); width: auto; container-type: normal; pointer-events: none; }
+  .work--b .work__track .card.is-active { pointer-events: auto; }
+  .work--b .work__track:hover .card:not(:hover) { opacity: 1; }
+  .work--b .work__track .card__link {
+    height: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: "num media" "year media" "title media" "info media"; column-gap: 4vw;
+  }
+  .work--b .work__track .card__year { justify-self: start; }
+  .work--b .work__track .card__media { aspect-ratio: auto; height: 100%; }
+  .work--b .work__track .card__title { margin: 0; font-size: clamp(3rem, 6.2vw, 7.5rem); white-space: normal; line-height: .88; }
+  .work--b .work__track .card__info { grid-template-columns: 1fr; margin-top: 1.4rem; }
+  .work--b .work__track .card__info > p { grid-row: auto; }
+  .work--b .work__track .card__cta { justify-self: start; margin-top: .9rem; }
+  .work--b .work__hint { display: none; }
+
+  /* C: grilla asimétrica que se recorre hacia abajo, sin fijar la sección */
+  .work--c .work__rail { height: auto; padding: 0; gap: 0; }
+  .work--c .work__track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2vw; row-gap: 12vh; width: auto; padding: 4vh var(--pad) 8vh; }
+  .work--c .work__track .card, .work--c .work__track .card:nth-child(even) { width: auto; justify-content: flex-start; }
+  .work--c .work__track .card:nth-child(6n+1) { grid-column: 1 / 8; }
+  .work--c .work__track .card:nth-child(6n+2) { grid-column: 9 / 13; margin-top: 30vh; }
+  .work--c .work__track .card:nth-child(6n+3) { grid-column: 2 / 7; }
+  .work--c .work__track .card:nth-child(6n+4) { grid-column: 8 / 13; margin-top: 16vh; }
+  .work--c .work__track .card:nth-child(6n+5) { grid-column: 1 / 6; margin-top: 4vh; }
+  .work--c .work__track .card:nth-child(6n+6) { grid-column: 7 / 13; margin-top: -8vh; }
+  .work--c .work__track .card__info { grid-template-columns: 1fr; }
+  .work--c .work__track .card__info > p { grid-row: auto; }
+  .work--c .work__track .card__cta { justify-self: start; margin-top: .7rem; }
+  .work--c .work__hud { display: none; }
 }
