@@ -289,6 +289,32 @@ const T = window.T || ((es) => es);
   }
 
 
+  /* ---------- Afiches: se abren en grande ---------- */
+  const pmod = $(".poster-modal");
+  if (pmod) {
+    const pimg = $("img", pmod);
+    let last = null;
+    const openPoster = (a, e) => {
+      e.preventDefault(); last = a;
+      pimg.src = a.dataset.full; pimg.alt = $("img", a).alt;
+      pmod.classList.add("is-open"); pmod.setAttribute("aria-hidden", "false");
+      window.__lenis && window.__lenis.stop();
+      $(".poster-modal__close").focus();
+    };
+    const closePoster = () => {
+      if (!pmod.classList.contains("is-open")) return;
+      pmod.classList.remove("is-open"); pmod.setAttribute("aria-hidden", "true");
+      window.__lenis && window.__lenis.start();
+      last && last.focus({ preventScroll: true });
+    };
+    $$(".afi").forEach((a) => {
+      a.addEventListener("click", (e) => openPoster(a, e));
+      a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openPoster(a, e); });
+    });
+    pmod.addEventListener("click", closePoster);
+    addEventListener("keydown", (e) => { if (e.key === "Escape") closePoster(); });
+  }
+
   /* ---------- Sin librerías o con "reducir movimiento": todo visible ---------- */
   if (!window.gsap || !window.ScrollTrigger || reduce) {
     root.classList.remove("js", "is-quick");
@@ -627,7 +653,7 @@ const T = window.T || ((es) => es);
   gsap.from(".contact__row > *", { opacity: 0, y: 40, duration: 1.2, stagger: 0.12, ease: "expo.out", scrollTrigger: { trigger: ".contact__row", start: "top 90%" } });
 
   /* ---------- Galería de video: los clips entran escalonados ---------- */
-  gsap.from(".vids__head > *", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".vids", start: "top 80%" } });
+  gsap.from("#video .vids__head > :not(.label)", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".vids", start: "top 80%" } });
   gsap.from(".vtile", { opacity: 0, y: 60, duration: 1.2, stagger: 0.1, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".vids__grid", start: "top 88%" } });
   // fichas: cada una entra en foco cuando aparece en pantalla, de izquierda a derecha
   $$(".vtile").forEach((t, i) => {
@@ -637,6 +663,10 @@ const T = window.T || ((es) => es);
       onEnter: () => setTimeout(() => { n.classList.add("is-in"); setTimeout(() => n.classList.add("is-set"), 2000); }, i * 140),
     });
   });
+
+  /* ---------- Afiches: entran escalonados ---------- */
+  gsap.from(".afis__head > :not(.label)", { opacity: 0, y: 24, duration: 1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: ".afis", start: "top 80%" } });
+  gsap.from(".afi", { opacity: 0, y: 70, duration: 1.2, stagger: 0.09, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".afis__grid", start: "top 88%" } });
 
   /* ---------- Tarjetas de trabajo apiladas ---------- */
   const cards = $$(".card");

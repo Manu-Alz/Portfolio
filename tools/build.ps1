@@ -43,7 +43,7 @@ $base = "https://manu-alz.github.io/Portfolio/"
 $en = $en -replace '^\s*<!DOCTYPE html>\s*', ''
 $en = "<!doctype html>`n" + ([regex]'<html[^>]*>').Replace($en, '<html lang="en" data-static-lang="en">', 1)
 # rutas relativas: /en/ está un nivel más abajo
-$en = [regex]::Replace($en, '(href|src|poster|data-src|data-reel)="(css|js|assets)/', '$1="../$2/')
+$en = [regex]::Replace($en, '(href|src|poster|data-src|data-reel|data-full)="(css|js|assets)/', '$1="../$2/')
 $en = $en -replace 'href="cv\.html"', 'href="../cv.html"'
 # main.js otra vez, después de i18n.js
 $en = [regex]::Replace($en, '(<script src="\.\./js/i18n\.js[^"]*"></script>)', "`$1`n  <script src=`"../js/main.js?v=$ver`"></script>")

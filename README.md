@@ -75,3 +75,10 @@ powershell -ExecutionPolicy Bypass -File tools/build.ps1
 4. Completar su ficha (`.vtile__note`, con un `id` propio que coincida con el `aria-describedby` del `<li>`): para quién fue y por qué. La animación (entrada y texto que se enciende con el video) sale sola.
 5. En `js/i18n.js`, sumar sus textos en inglés (`.vtile__what`, `.vtile__for`, `.vtile__why` con su posición, y otro par en la lista de `.vtile__k`) y su `aria-label`.
 6. Correr `tools/build.ps1`.
+
+## Sumar un afiche a la serie
+
+1. Exportar el afiche en 3:4 en dos tamaños, JPG calidad ~80: `assets/posters/<nombre>-600.jpg` (grilla) y `assets/posters/<nombre>-1400.jpg` (visor).
+2. En `index.html`, sección `#afiches`, copiar un `<li class="afi">` y cambiar `data-full`, el `src` y el `alt` de la imagen, el número, el nombre y la línea de abajo (`.vtile__what`). En escritorio entran cinco por fila: con un sexto, revisar la grilla en `css/styles.css` (bloque "Afiches").
+3. En `js/i18n.js`, sumar su `.vtile__what` en inglés (`.afi .vtile__what` con su posición) y su `aria-label` y `alt` (`.afi[data-full*="<nombre>"]`).
+4. Correr `tools/build.ps1`.
