@@ -289,6 +289,67 @@ const T = window.T || ((es) => es);
   }
 
 
+  /* ---------- Trabajo: filas de "más proyectos" que se despliegan ---------- */
+  // la fila cerrada se abre al tocarla (no navega); ya abierta, la captura y el botón llevan al sitio
+  const rows = $$(".card--row");
+  if (rows.length) {
+    const cnt = $(".work__more-h span:last-child");
+    if (cnt) cnt.textContent = String(rows.length).padStart(2, "0");
+    const en = document.documentElement.lang.startsWith("en");
+    const setRow = (row, open) => {
+      row.classList.toggle("is-open", open);
+      $(".card__link", row).setAttribute("aria-expanded", open);
+      $(".card__meta", row).dataset.cursor = open ? (en ? "Close ×" : "Cerrar ×") : (en ? "See more +" : "Ver más +");
+      setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 850);
+    };
+    rows.forEach((row) => {
+      const link = $(".card__link", row);
+      link.setAttribute("aria-expanded", "false");
+      $(".card__meta", row).dataset.cursor = en ? "See more +" : "Ver más +";
+      link.addEventListener("click", (e) => {
+        if (row.classList.contains("is-open") && !e.target.closest(".card__meta")) return; // abierta: el link funciona
+        e.preventDefault();
+        const open = !row.classList.contains("is-open");
+        rows.forEach((r) => r !== row && r.classList.contains("is-open") && setRow(r, false)); // una abierta a la vez
+        setRow(row, open);
+        peek && peek.classList.remove("is-on");
+      });
+    });
+    // desde el índice de arriba: baja a la fila y la abre
+    $$('.work__index a').forEach((a) => {
+      const row = rows.find((r) => "#" + r.id === a.getAttribute("href"));
+      if (!row) return;
+      a.addEventListener("click", () => {
+        rows.forEach((r) => r !== row && r.classList.contains("is-open") && setRow(r, false));
+        if (!row.classList.contains("is-open")) setRow(row, true);
+        // el despliegue mueve la página: al terminar, se vuelve a acomodar sobre la fila
+        setTimeout(() => (window.__lenis ? window.__lenis.scrollTo(row, { offset: -76, duration: 0.8 }) : row.scrollIntoView({ behavior: "smooth" })), 850);
+      });
+    });
+    // vista previa que sigue al mouse
+    let peek = null;
+    if (fine) {
+      peek = document.createElement("div");
+      peek.className = "work__peek"; peek.setAttribute("aria-hidden", "true");
+      peek.innerHTML = "<img alt=''>";
+      document.body.appendChild(peek);
+      const pimg = $("img", peek);
+      rows.forEach((row) => {
+        const src = $(".card__media > img", row);
+        $(".card__meta", row).addEventListener("pointerenter", () => {
+          if (row.classList.contains("is-open") || !src) return;
+          pimg.src = src.currentSrc || src.src; peek.classList.add("is-on");
+        });
+        $(".card__meta", row).addEventListener("pointerleave", () => peek.classList.remove("is-on"));
+      });
+      addEventListener("pointermove", (e) => {
+        if (!peek.classList.contains("is-on")) return;
+        peek.style.setProperty("--x", `${e.clientX + 28}px`);
+        peek.style.setProperty("--y", `${e.clientY - peek.offsetHeight / 2}px`);
+      }, { passive: true });
+    }
+  }
+
   /* ---------- Afiches: se abren en grande ---------- */
   const pmod = $(".poster-modal");
   if (pmod) {
@@ -669,7 +730,7 @@ const T = window.T || ((es) => es);
   gsap.from(".afi", { opacity: 0, y: 70, duration: 1.2, stagger: 0.09, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: { trigger: ".afis__grid", start: "top 88%" } });
 
   /* ---------- Tarjetas de trabajo apiladas ---------- */
-  const cards = $$(".card");
+  const cards = $$(".card:not(.card--row)"); // las filas de "más proyectos" no se apilan
   cards.forEach((card, i) => {
     const img = $(".card__media > img", card); // solo la captura principal (no la miniatura del reel)
     gsap.fromTo($(".card__media", card), { clipPath: "inset(18% 10% 18% 10% round 24px)" }, {
