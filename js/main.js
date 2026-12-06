@@ -687,40 +687,7 @@ const T = window.T || ((es) => es);
   const mm = gsap.matchMedia();
   if (wtrack) {
     if (wcount) wcount.parentNode.lastChild.textContent = " / " + String(cards.length).padStart(2, "0"); // total automático
-    // variantes para comparar: ?trabajo=b (un proyecto por pantalla) o ?trabajo=c (grilla asimétrica)
-    const wvar = (new URLSearchParams(location.search).get("trabajo") || "a").toLowerCase();
-    if (wvar === "b" || wvar === "c") $(".work").classList.add("work--" + wvar);
-    const textOf = (c) => $$(".card__num, .card__year, .card__title, .card__info", c);
-    const workB = () => {
-      const n = cards.length;
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: wrail, start: "top top", end: () => "+=" + innerHeight * 0.6 * (n - 1), pin: true, refreshPriority: 2, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: (st) => setHud(st.progress) },
-      });
-      cards.forEach((c, i) => gsap.set(c, { zIndex: i + 1 }));
-      cards.slice(1).forEach((c, k) => {
-        const prev = cards[k], media = $(".card__media", c), img = $(".card__media > img", c);
-        tl.fromTo(media, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power3.inOut", duration: 1 }, k);
-        if (img) tl.fromTo(img, { scale: 1.3, yPercent: 8 }, { scale: 1, yPercent: 0, ease: "power3.out", duration: 1 }, k);
-        tl.to($(".card__media", prev), { scale: 0.94, ease: "power2.in", duration: 1 }, k);
-        tl.to(textOf(prev), { yPercent: -60, autoAlpha: 0, ease: "power2.in", duration: 0.4, stagger: 0.03 }, k);
-        tl.fromTo(textOf(c), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, ease: "power3.out", duration: 0.45, stagger: 0.04 }, k + 0.5);
-      });
-      gsap.from($(".card__media", cards[0]), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: wrail, start: "top 70%" } });
-      setHud(0);
-    };
-    const workC = () => {
-      const lift = [0.04, 0.2, 0.08, 0.16, 0.06, 0.12];
-      cards.forEach((c, i) => {
-        const media = $(".card__media", c), img = $(".card__media > img", c);
-        gsap.fromTo(media, { clipPath: "inset(22% 8% 22% 8%)" }, { clipPath: "inset(0% 0% 0% 0%)", ease: "power2.out", scrollTrigger: { trigger: c, start: "top 95%", end: "top 40%", scrub: 0.6 } });
-        if (img) gsap.fromTo(img, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "bottom top", scrub: true } });
-        gsap.to(c, { y: () => -innerHeight * lift[i % lift.length], ease: "none", scrollTrigger: { trigger: c, start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
-        gsap.from($$(".card__title, .card__info", c), { yPercent: 30, opacity: 0, duration: 1.1, stagger: 0.08, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 72%" } });
-      });
-    };
     mm.add("(min-width: 901px)", () => {
-      if (wvar === "b") return workB();
-      if (wvar === "c") return workC();
       const dist = () => Math.max(0, wtrack.scrollWidth - wrail.clientWidth);
       const move = gsap.to(wtrack, {
         x: () => -dist(), ease: "none",
