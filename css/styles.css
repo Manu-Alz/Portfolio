@@ -523,7 +523,7 @@ html:not(.js) .expand__sticky { min-height: 100vh; }
   .nav__links .link:not(.link--pill) { display: none; }
   .hero__top { flex-direction: column; gap: 1.2rem; }
   .hero__intro { text-align: left; }
-  .hero__left { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+  .hero__left { flex-direction: row; justify-content: space-between; align-items: flex-start; align-self: stretch; }
   .badge { width: 96px; margin-right: 6px; }
   .hero__tags { gap: .8rem; flex-wrap: wrap; }
   .manifesto__foot { grid-template-columns: 1fr; }
@@ -784,7 +784,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .footer__mark span { font-size: 25vw; }
 }
 .sect { opacity: 0; visibility: hidden; }
-@media (max-width: 1180px) { .nav__mid { display: none; } .nav { grid-template-columns: 1fr auto; } }
+@media (max-width: 1400px) { .nav__mid { display: none; } .nav { grid-template-columns: 1fr auto; } }
 /* indicador en el margen izquierdo, en vertical: no pisa el contenido */
 .sect { left: calc(var(--pad) / 2); top: 50%; bottom: auto; transform: translate(-50%, -50%) rotate(-90deg); white-space: nowrap; font-size: .62rem; }
 
@@ -1318,6 +1318,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* tablet vertical: la portada es muy alta; la frase crece para llenar mejor el espacio */
 @media (orientation: portrait) and (min-width: 600px) {
   .hero__intro { font-size: clamp(2rem, 6vw, 3.4rem); }
+  .badge { width: clamp(96px, 15vw, 128px); }
 }
 
 /* ---------- Reels de proyectos: misma base que el de Eventos PDE, cada uno con su propio lenguaje ---------- */
