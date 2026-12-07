@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=810e7d8a">
+  <link rel="stylesheet" href="css/styles.css?v=1064b08b">
   <script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('quickLoad')){d.classList.add('is-quick');}}catch(e){}setTimeout(function(){if(!window.gsap){d.classList.remove('js','is-quick');}},4000);})(document.documentElement);</script>
 </head>
 <body>
@@ -97,7 +97,7 @@
       <a href="#trayectoria" class="link" data-cursor>Trayectoria</a>
       <a href="#atleta" class="link" data-cursor>Atleta</a>
       <button class="snd" type="button" data-sound aria-pressed="false" data-cursor>Sonido <b>off</b></button>
-      <button class="lang" type="button" data-lang-toggle data-cursor>ES / EN</button>
+      <div class="lang" role="group" aria-label="Idioma" data-lang-toggle><a href="./" hreflang="es" data-lang="es" data-cursor="Español" class="is-on" aria-current="true">ES</a><i>/</i><a href="en/" hreflang="en" data-lang="en" data-cursor="English">EN</a></div>
       <a href="#contacto" class="link link--pill" data-cursor>Hablemos</a>
       <button class="nav__menu" type="button" aria-expanded="false" aria-controls="mnav"><span class="nav__menu-t">Menú</span><span class="nav__burger" aria-hidden="true"><i></i><i></i></span></button>
     </nav>
@@ -118,7 +118,7 @@
       <a href="mailto:manualzugaray@icloud.com">Mail ↗</a>
       <a href="cv.html" target="_blank" rel="noopener">CV ↗</a>
       <button class="snd snd--m" type="button" data-sound aria-pressed="false">Sonido <b>off</b></button>
-      <button class="lang lang--m" type="button" data-lang-toggle>ES / EN</button>
+      <div class="lang lang--m" role="group" aria-label="Idioma" data-lang-toggle><a href="./" hreflang="es" data-lang="es" class="is-on" aria-current="true">ES</a><i>/</i><a href="en/" hreflang="en" data-lang="en">EN</a></div>
     </div>
   </div>
 
@@ -438,23 +438,23 @@
       <div class="mpanel afis" id="afiches" role="tabpanel" aria-labelledby="mt-foto">
       <p class="mpanel__cap mono">Serie: una foto, una palabra · fotografía, tipografía y textura de imprenta</p>
       <ul class="afis__grid">
-        <li class="afi" role="button" tabindex="0" data-full="assets/posters/sur-1400.jpg" data-cursor="Ver afiche ↗" aria-label="Ver el afiche Sur en grande">
+        <li class="afi" role="button" tabindex="0" data-full="assets/posters/sur-1400.jpg" data-cursor="Ver afiche ↗" data-cursor-frame=".afi__frame" aria-label="Ver el afiche Sur en grande">
           <div class="afi__frame"><img src="assets/posters/sur-600.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Afiche Sur: un gaucho a caballo en la nieve frente a la cordillera, con la palabra SUR en amarillo sobre el cielo azul."><i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i></div>
           <div class="afi__meta"><span class="vtile__n mono">01</span><b class="vtile__name">Sur</b><span class="vtile__what mono">Patagonia · invierno</span></div>
         </li>
-        <li class="afi" role="button" tabindex="0" data-full="assets/posters/doma-1400.jpg" data-cursor="Ver afiche ↗" aria-label="Ver el afiche Doma en grande">
+        <li class="afi" role="button" tabindex="0" data-full="assets/posters/doma-1400.jpg" data-cursor="Ver afiche ↗" data-cursor-frame=".afi__frame" aria-label="Ver el afiche Doma en grande">
           <div class="afi__frame"><img src="assets/posters/doma-600.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Afiche Doma: foto en blanco y negro de un hombre que sujeta un caballo encabritado, con la palabra DOMA en rojo detrás."><i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i></div>
           <div class="afi__meta"><span class="vtile__n mono">02</span><b class="vtile__name">Doma</b><span class="vtile__what mono">Campo · blanco y negro</span></div>
         </li>
-        <li class="afi" role="button" tabindex="0" data-full="assets/posters/apnea-1400.jpg" data-cursor="Ver afiche ↗" aria-label="Ver el afiche Apnea en grande">
+        <li class="afi" role="button" tabindex="0" data-full="assets/posters/apnea-1400.jpg" data-cursor="Ver afiche ↗" data-cursor-frame=".afi__frame" aria-label="Ver el afiche Apnea en grande">
           <div class="afi__frame"><img src="assets/posters/apnea-600.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Afiche Apnea: buceadores nadando entre un cardumen en agua turquesa, con la palabra APNEA en amarillo abajo."><i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i></div>
           <div class="afi__meta"><span class="vtile__n mono">03</span><b class="vtile__name">Apnea</b><span class="vtile__what mono">Mar · bajo el agua</span></div>
         </li>
-        <li class="afi" role="button" tabindex="0" data-full="assets/posters/rodeo-1400.jpg" data-cursor="Ver afiche ↗" aria-label="Ver el afiche Rodeo en grande">
+        <li class="afi" role="button" tabindex="0" data-full="assets/posters/rodeo-1400.jpg" data-cursor="Ver afiche ↗" data-cursor-frame=".afi__frame" aria-label="Ver el afiche Rodeo en grande">
           <div class="afi__frame"><img src="assets/posters/rodeo-600.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Afiche Rodeo: foto en blanco y negro de un vaquero que derriba a un novillo por los cuernos, con la palabra RODEO en gris detrás."><i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i></div>
           <div class="afi__meta"><span class="vtile__n mono">04</span><b class="vtile__name">Rodeo</b><span class="vtile__what mono">Arena · blanco y negro</span></div>
         </li>
-        <li class="afi" role="button" tabindex="0" data-full="assets/posters/swell-1400.jpg" data-cursor="Ver afiche ↗" aria-label="Ver el afiche Swell en grande">
+        <li class="afi" role="button" tabindex="0" data-full="assets/posters/swell-1400.jpg" data-cursor="Ver afiche ↗" data-cursor-frame=".afi__frame" aria-label="Ver el afiche Swell en grande">
           <div class="afi__frame"><img src="assets/posters/swell-600.jpg" width="600" height="800" loading="lazy" decoding="async" alt="Afiche Swell: dos surfistas con sus tablas vistos desde abajo del agua, con la palabra SWELL en rojo detrás de una tabla."><i class="vtile__c vtile__c--tl"></i><i class="vtile__c vtile__c--tr"></i><i class="vtile__c vtile__c--bl"></i><i class="vtile__c vtile__c--br"></i></div>
           <div class="afi__meta"><span class="vtile__n mono">05</span><b class="vtile__name">Swell</b><span class="vtile__what mono">Surf · bajo el agua</span></div>
         </li>
@@ -716,7 +716,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-  <script src="js/i18n.js?v=810e7d8a"></script>
-  <script src="js/main.js?v=810e7d8a"></script>
+  <script src="js/i18n.js?v=1064b08b"></script>
+  <script src="js/main.js?v=1064b08b"></script>
 </body>
 </html>

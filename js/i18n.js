@@ -36,10 +36,11 @@
 
   // botón ES / EN: guarda la elección y va a la otra página (salteando la precarga larga)
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-lang-toggle]");
+    const b = e.target.closest("[data-lang-toggle] [data-lang]");
     if (!b) return;
     e.preventDefault();
-    const next = LANG === "en" ? "es" : "en";
+    const next = b.dataset.lang;
+    if (next === LANG) return;
     try { localStorage.setItem("lang", next); sessionStorage.setItem("quickLoad", "1"); sessionStorage.setItem("scrollY", String(Math.round(scrollY))); } catch (err) {}
     const go = () => (location.href = otherUrl(next) + location.hash);
     // la cortina azul tapa la página con el nombre del idioma; la otra página arranca tapada y la destapa
@@ -278,9 +279,15 @@
   }
 
   // este script va al final del body, justo antes de main.js: el DOM ya existe, se aplica en el acto
-  document.querySelectorAll("[data-lang-toggle]").forEach((b) => {
-    b.innerHTML = `<span class="${LANG === "es" ? "is-on" : ""}">ES</span><i>/</i><span class="${LANG === "en" ? "is-on" : ""}">EN</span>`;
-    b.setAttribute("aria-label", LANG === "en" ? "Cambiar a español" : "Switch to English");
+  // ES y EN son dos links separados: el del idioma actual queda marcado
+  document.querySelectorAll("[data-lang-toggle]").forEach((g) => {
+    g.setAttribute("aria-label", LANG === "en" ? "Language" : "Idioma");
+    g.querySelectorAll("[data-lang]").forEach((a) => {
+      const on = a.dataset.lang === LANG;
+      a.classList.toggle("is-on", on);
+      a.setAttribute("href", on ? "./" : otherUrl(a.dataset.lang));
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
   });
   // solo al generar /en/ (tools/build-en.ps1): las páginas publicadas ya vienen traducidas
   if (BUILD) apply();

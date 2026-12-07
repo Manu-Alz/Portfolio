@@ -499,7 +499,7 @@ const T = window.T || ((es) => es);
   });
 
   /* ---------- Links con texto que rueda ---------- */
-  $$(".nav__links a, .footer__links a").forEach((a) => {
+  $$(".nav__links > a, .footer__links a").forEach((a) => {
     const t = a.textContent.trim();
     a.innerHTML = `<span class="roll"><span>${t}</span></span>`;
   });
@@ -572,6 +572,8 @@ const T = window.T || ((es) => es);
       }
     };
     const queue = () => { if (!raf) raf = requestAnimationFrame(place); };
+    // mientras el afiche se agranda (transición CSS), el visor lo sigue
+    document.addEventListener("transitionrun", (e) => { if (locked && e.target === locked) { const t0 = performance.now(); const f = () => { place(); if (performance.now() - t0 < 700 && locked === e.target) requestAnimationFrame(f); }; requestAnimationFrame(f); } });
     addEventListener("pointermove", (e) => {
       mx = e.clientX; my = e.clientY;
       setDX(mx); setDY(my);
@@ -590,12 +592,16 @@ const T = window.T || ((es) => es);
       const el = e.target.closest("[data-cursor], a, button, [contenteditable], [role=button]");
       if (el === hovered) return;
       hovered = el; locked = null; label = "";
-      root.classList.remove("cur-lock", "cur-label");
+      root.classList.remove("cur-lock", "cur-label", "cur-af");
       if (el) {
-        const r = rectOf(el);
-        const big = r.width > innerWidth * 0.6 || r.height > innerHeight * 0.45;
+        // data-cursor-frame: el visor encuadra una parte (la imagen del afiche) y hace "foco" como una cámara
+        const fsel = el.getAttribute("data-cursor-frame");
+        const tgt = (fsel && el.querySelector(fsel)) || el;
+        const r = rectOf(tgt);
+        const big = !fsel && (r.width > innerWidth * 0.6 || r.height > innerHeight * 0.45);
         label = el.getAttribute("data-cursor") || "";
-        if (!big) { locked = el; root.classList.add("cur-lock"); if (!label) label = "Lock"; }
+        if (!big) { locked = tgt; root.classList.add("cur-lock"); if (!label) label = "Lock"; }
+        if (fsel) { void box.offsetWidth; root.classList.add("cur-af"); }
         if (label) { tag.textContent = label; root.classList.add("cur-label"); }
       }
       queue();

@@ -806,11 +806,11 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .svc__link { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; white-space: nowrap; }
 
 /* selector de idioma */
-.lang { font: inherit; font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; color: inherit; background: none; border: 0; padding: .3rem 0; cursor: pointer; display: inline-flex; gap: .3rem; align-items: center; }
-.lang span { opacity: .45; transition: opacity .3s; }
-.lang span.is-on { opacity: 1; text-decoration: underline; text-underline-offset: .25em; }
+.lang { font-family: var(--mono); font-size: .7rem; letter-spacing: .04em; color: inherit; display: inline-flex; gap: .15rem; align-items: center; }
+.lang a { color: inherit; text-decoration: none; opacity: .45; padding: .3rem .25rem; transition: opacity .3s; }
+.lang a.is-on { opacity: 1; text-decoration: underline; text-underline-offset: .25em; cursor: default; }
+.lang a:hover, .lang a:focus-visible { opacity: 1; }
 .lang i { font-style: normal; opacity: .3; }
-.lang:hover span { opacity: 1; }
 .lang--m { color: rgba(236,233,226,.85); margin-left: auto; }
 @media (max-width: 900px) { .nav__links .lang { display: none; } }
 
@@ -1178,6 +1178,17 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 @media (min-width: 600px) and (max-width: 900px) { .afi { flex-basis: 38%; } }
 @media (prefers-reduced-motion: reduce) { .afi__frame { transform: none !important; } }
+/* Afiches con cursor: el visor encuadra el afiche, la imagen "busca" foco y las esquinas confirman (AF) */
+.has-cursor .afi:not(:focus-visible) .vtile__c { display: none; }
+.cur-af .tcur__c { animation: af-ok .5s steps(1) .38s 1 both; }
+.cur-af .tcur__tag { top: auto; bottom: calc(100% + 7px); } /* arriba del afiche, para no pisar su nombre */
+@keyframes af-ok { 0%, 50% { opacity: .15; } 25%, 75% { opacity: 1; } 100% { opacity: 1; } }
+@media (hover: hover) {
+  .afi__frame img { transition: filter .3s; }
+  .afi:hover .afi__frame img { animation: af-hunt .75s cubic-bezier(.3,.7,.2,1) both; }
+}
+@keyframes af-hunt { 0% { filter: blur(5px); transform: scale(1.05); } 45% { filter: blur(0); } 62% { filter: blur(1.6px); } 100% { filter: blur(0); transform: none; } }
+@media (prefers-reduced-motion: reduce) { .afi:hover .afi__frame img, .cur-af .tcur__c { animation: none; } }
 
 /* ---------- Imagen: selector de modo (Video / Afiches) como en una cámara ----------
    Los dos paneles ocupan la misma celda: la sección no cambia de alto al cambiar de modo.
