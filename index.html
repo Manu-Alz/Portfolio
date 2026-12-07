@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=fd6b1fa7">
+  <link rel="stylesheet" href="css/styles.css?v=d7ad04cf">
   <script>(function(d){d.classList.add('js');try{if(sessionStorage.getItem('quickLoad')){d.classList.add('is-quick');}}catch(e){}setTimeout(function(){if(!window.gsap){d.classList.remove('js','is-quick');}},4000);})(document.documentElement);</script>
 </head>
 <body>
@@ -232,7 +232,15 @@
               <span class="card__year mono">2026 — app</span>
             </div>
             <div class="card__body">
-              <div class="card__media"><img src="assets/work/judo-uruguay.jpg" alt="Captura de la app Judo Uruguay" width="1600" height="1000" loading="lazy" decoding="async"></div>
+              <div class="card__media card__media--reel">
+                <span class="reel reel--duo" role="button" tabindex="0" data-reel="assets/work/judo-uruguay-reel.mp4" data-cursor="Ver con sonido ▶" aria-label="Ver el video de Judo Uruguay con sonido">
+                  <video muted loop playsinline preload="none" poster="assets/work/judo-uruguay.jpg" data-src="assets/work/judo-uruguay-reel.mp4"></video>
+                  <span class="reel__top mono"><span>Video oficial · App</span><span data-reel-tc>00:00 / 00:24</span></span>
+                  <span class="reel__seal mono" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="seal-c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#seal-c" textLength="236" lengthAdjust="spacing">JUDO ✦ URUGUAY ✦ KODOKAN ✦</textPath></text></svg><b>柔</b></span>
+                  <span class="reel__play mono"><i>▶</i><span>Ver con sonido</span></span>
+                  <span class="reel__bar"><i></i></span>
+                </span>
+              </div>
               <div class="card__info">
                 <p>Aplicación instalable hecha a medida para un dojo, que la adoptó como su sistema de progresión: las 100 técnicas del Kodokan con video, avance por cinturón, registro de asistencia, estado del dojo en vivo y vocabulario japonés con audio.</p>
                 <ul class="card__results"><li><b>1</b><span class="mono">dojo la usa como sistema oficial</span></li><li><b>100</b><span class="mono">técnicas con video</span></li><li><b>PWA</b><span class="mono">se instala como app</span></li></ul>
@@ -271,7 +279,14 @@
               <span class="card__year mono">2026 — producto</span>
             </div>
             <div class="card__body">
-              <div class="card__media"><img src="assets/work/nexo.jpg" alt="Panel de Nexo CRM con ventas, embudo y tareas" width="1600" height="1000" loading="lazy" decoding="async"></div>
+              <div class="card__media card__media--reel">
+                <span class="reel reel--chapters" role="button" tabindex="0" data-reel="assets/work/nexo-reel.mp4" data-cursor="Ver la demo ▶" aria-label="Ver la demo de Nexo CRM con sonido">
+                  <video muted loop playsinline preload="none" poster="assets/work/nexo.jpg" data-src="assets/work/nexo-reel.mp4"></video>
+                  <span class="reel__top mono"><span><i class="reel__dot"></i>Demo · Nexo CRM</span><span data-reel-tc>00:00 / 00:35</span></span>
+                  <span class="reel__play mono"><i>▶</i><span>Ver la demo</span></span>
+                  <span class="reel__chaps mono"><span style="--i:0"><i></i>Pipeline</span><span style="--i:1"><i></i>Contactos</span><span style="--i:2"><i></i>Métricas</span></span>
+                </span>
+              </div>
               <div class="card__info">
                 <p>CRM para equipos chicos de venta: contactos, oportunidades por etapa, tareas con vencimiento y actividad de cada cliente, con un panel que resume ventas, embudo y tasa de cierre. Funciona entero en el navegador, sin servidor.</p>
                 <ul class="card__results"><li><b>5</b><span class="mono">módulos: panel, contactos, ventas, tareas, actividad</span></li><li><b>0</b><span class="mono">servidores: los datos viven en el navegador</span></li><li><b>⌘K</b><span class="mono">búsqueda y acciones rápidas</span></li></ul>
@@ -291,7 +306,14 @@
               <span class="card__year mono">2026 — producto</span>
             </div>
             <div class="card__body">
-              <div class="card__media"><img src="assets/work/pulso.jpg" alt="Pantalla de inicio de Pulso con tendencias y géneros" width="1600" height="1000" loading="lazy" decoding="async"></div>
+              <div class="card__media card__media--reel">
+                <span class="reel reel--audio" role="button" tabindex="0" data-reel="assets/work/pulso-reel.mp4" data-cursor="Escuchar ♪" aria-label="Ver el video de Pulso con sonido">
+                  <video muted loop playsinline preload="none" poster="assets/work/pulso.jpg" data-src="assets/work/pulso-reel.mp4"></video>
+                  <span class="reel__top mono"><span><i class="reel__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Pulso · con sonido</span><span data-reel-tc>00:00 / 00:32</span></span>
+                  <span class="reel__play mono"><i>♪</i><span>Escuchar</span></span>
+                  <span class="reel__wave" aria-hidden="true"></span>
+                </span>
+              </div>
               <div class="card__info">
                 <p>Reproductor de música en el navegador con el catálogo de artistas independientes de Audius: tendencias, búsqueda, géneros, favoritas y cola de reproducción. También reproduce tus propios archivos y se instala como app.</p>
                 <ul class="card__results"><li><b>16</b><span class="mono">géneros para explorar</span></li><li><b>API</b><span class="mono">catálogo real de Audius</span></li><li><b>PWA</b><span class="mono">se instala como app</span></li></ul>
@@ -311,7 +333,14 @@
               <span class="card__year mono">2026 — SaaS</span>
             </div>
             <div class="card__body">
-              <div class="card__media"><img src="assets/work/cadence.jpg" alt="Panel de Cadence con tareas, métricas y estado del trabajo" width="1600" height="1000" loading="lazy" decoding="async"></div>
+              <div class="card__media card__media--reel card__media--window">
+                <span class="reel reel--window" role="button" tabindex="0" data-reel="assets/work/cadence-reel.mp4" data-cursor="Ver con sonido ▶" aria-label="Ver el video de Cadence con sonido">
+                  <span class="reel__chrome mono" aria-hidden="true"><i></i><span>cadence — demo</span><span data-reel-tc>00:00 / 00:40</span></span>
+                  <video muted loop playsinline preload="none" poster="assets/work/cadence.jpg" data-src="assets/work/cadence-reel.mp4"></video>
+                  <span class="reel__play mono"><i>▶</i><span>Ver con sonido</span></span>
+                  <span class="reel__bar"><i></i></span>
+                </span>
+              </div>
               <div class="card__info">
                 <p>Software de gestión de trabajo para equipos: tableros kanban con arrastrar y soltar, lista, calendario, proyectos y un panel con métricas. Cada equipo tiene su espacio de trabajo, con miembros, roles y cambios que se sincronizan en tiempo real.</p>
                 <ul class="card__results"><li><b>3</b><span class="mono">roles: admin, miembro y solo lectura</span></li><li><b>Live</b><span class="mono">cambios en tiempo real para todo el equipo</span></li><li><b>Auth</b><span class="mono">cuentas y datos protegidos por usuario</span></li></ul>
@@ -687,7 +716,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
-  <script src="js/i18n.js?v=fd6b1fa7"></script>
-  <script src="js/main.js?v=fd6b1fa7"></script>
+  <script src="js/i18n.js?v=d7ad04cf"></script>
+  <script src="js/main.js?v=d7ad04cf"></script>
 </body>
 </html>

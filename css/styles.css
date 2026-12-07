@@ -1308,3 +1308,60 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (orientation: portrait) and (min-width: 600px) {
   .hero__intro { font-size: clamp(2rem, 6vw, 3.4rem); }
 }
+
+/* ---------- Reels de proyectos: misma base que el de Eventos PDE, cada uno con su propio lenguaje ---------- */
+/* el avance del clip llega como --p (0 → 1) desde main.js */
+.reel__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(91,116,255,.25); }
+
+/* Judo Uruguay: duotono azul judogi; al pasar el mouse vuelve el color. Sello giratorio con 柔 (ju: la suavidad del judo) */
+.reel--duo video { filter: grayscale(1) contrast(1.15) brightness(.95); }
+.reel--duo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--blue); mix-blend-mode: multiply; opacity: .85; transition: opacity .7s var(--ease-out); pointer-events: none; }
+.reel--duo:hover::before, .reel--duo:focus-visible::before, .card__link:focus-visible .reel--duo::before { opacity: 0; }
+.reel--duo:hover video { filter: none; transform: scale(1.03); }
+.reel__seal { position: absolute; z-index: 2; right: 18px; bottom: 30px; width: clamp(64px, 17%, 108px); aspect-ratio: 1; display: grid; place-items: center; color: #fff; }
+.reel__seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; overflow: visible; }
+.reel__seal text { fill: currentColor; font-size: 9.5px; letter-spacing: .12em; }
+.reel__seal b { font-family: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif; font-weight: 700; font-size: clamp(1.3rem, 3.2cqi, 2.4rem); line-height: 1; width: 52%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--blue); }
+.reel--duo:hover .reel__seal svg { animation-duration: 5s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Nexo CRM: la barra se parte en capítulos de la demo, que se llenan en orden */
+.reel__chaps { position: absolute; z-index: 2; left: 40px; right: 40px; bottom: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .58rem; letter-spacing: .08em; text-transform: uppercase; }
+.reel__chaps > span { position: relative; padding-top: 9px; color: rgba(255,255,255,.55); transition: color .3s; }
+.reel__chaps > span::before, .reel__chaps i { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255,255,255,.25); }
+.reel__chaps i { background: #fff; transform-origin: left; transform: scaleX(clamp(0, calc(var(--p, 0) * 3 - var(--i)), 1)); }
+.reel__chaps > span { color: rgb(255 255 255 / clamp(.5, calc((var(--p, 0) * 3 - var(--i)) * 4), 1)); }
+.reel--chapters .reel__play { left: 40px; top: auto; bottom: 46px; transform: scale(.92); transform-origin: left bottom; }
+.reel--chapters:hover .reel__play { transform: scale(1); }
+
+/* Pulso: onda de audio que se enciende con el clip y un ecualizador en la etiqueta */
+.reel__eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.reel__eq i { width: 2px; height: 100%; background: #FF3EA5; transform-origin: bottom; animation: eq .9s ease-in-out infinite alternate; }
+.reel__eq i:nth-child(2) { animation-delay: -.3s; } .reel__eq i:nth-child(3) { animation-delay: -.6s; } .reel__eq i:nth-child(4) { animation-delay: -.15s; }
+@keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.reel__wave { position: absolute; z-index: 2; left: 40px; right: 40px; bottom: 14px; height: 26px; display: flex; align-items: center; gap: 2px; }
+.reel__wave i { flex: 1; height: calc(var(--h) * 100%); border-radius: 2px; background: #fff; opacity: clamp(.28, calc((var(--p, 0) * var(--n) - var(--i)) * 3), 1); }
+.reel--audio .reel__play i { background: #FF3EA5; }
+.reel--audio:hover .reel__play { background: rgba(255,62,165,.3); }
+
+/* Cadence: el video dentro de una ventana de navegador, apoyada sobre el papel */
+.card__media--window { background: none !important; overflow: visible; }
+.reel--window { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #0f0f14; box-shadow: 0 30px 60px -20px rgba(14,14,14,.45), 0 0 0 1px rgba(14,14,14,.12); transition: transform .6s var(--ease-out), box-shadow .6s; }
+.reel--window::after { top: 28px; }
+.reel--window video { flex: 1; min-height: 0; }
+.reel__chrome { flex: none; height: 28px; display: flex; align-items: center; gap: .8rem; padding: 0 12px; font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.6); background: #1b1b22; border-bottom: 1px solid rgba(255,255,255,.07); }
+.reel__chrome > i { width: 38px; height: 10px; flex: none; background: radial-gradient(circle, #FF5F57 4px, transparent 4.5px) 0 50% / 13px 10px no-repeat, radial-gradient(circle, #FEBC2E 4px, transparent 4.5px) 13px 50% / 13px 10px no-repeat, radial-gradient(circle, #28C840 4px, transparent 4.5px) 26px 50% / 13px 10px no-repeat; }
+.reel__chrome span:nth-child(2) { flex: 1; text-align: center; padding: 3px 0; border-radius: 5px; background: rgba(255,255,255,.06); }
+.reel--window .reel__bar { top: 27px; bottom: auto; left: 0; right: 0; height: 1px; background: transparent; }
+.reel--window .reel__bar i { background: var(--blue-soft); }
+.card__link:hover .reel--window { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 40px 70px -24px rgba(14,14,14,.55), 0 0 0 1px rgba(39,66,255,.45); }
+.reel--window:hover video { transform: none; }
+
+@media (max-width: 900px) {
+  .reel__chaps, .reel__wave { left: 26px; right: 26px; bottom: 10px; }
+  .reel__chaps { font-size: .5rem; }
+  .reel--chapters .reel__play { left: 26px; bottom: 34px; }
+  .reel__seal { right: 12px; bottom: 22px; }
+  .reel__chrome span[data-reel-tc] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .reel__seal svg, .reel__eq i { animation: none; } }

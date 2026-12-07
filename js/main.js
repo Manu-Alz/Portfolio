@@ -235,8 +235,19 @@ const T = window.T || ((es) => es);
       // barra de progreso y timecode sincronizados con la vista previa
       const bar = $(".reel__bar i", r), tcEl = $("[data-reel-tc]", r);
       const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+      // Pulso: barras de la onda, con alturas fijas que parecen una canción
+      const wave = $(".reel__wave", r);
+      if (wave) {
+        const n = 56;
+        wave.style.setProperty("--n", n);
+        wave.innerHTML = Array.from({ length: n }, (_, i) => {
+          const h = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21 + 1) + Math.sin(i * 1.7) * 0.25);
+          return `<i style="--i:${i};--h:${Math.min(1, h).toFixed(2)}"></i>`;
+        }).join("");
+      }
       v.addEventListener("timeupdate", () => {
         if (!v.duration) return;
+        r.style.setProperty("--p", (v.currentTime / v.duration).toFixed(3)); // capítulos y onda
         if (bar) bar.style.transform = `scaleX(${v.currentTime / v.duration})`;
         if (tcEl) tcEl.textContent = `${mmss(v.currentTime)} / ${mmss(v.duration)}`;
       });
