@@ -75,7 +75,9 @@ body.is-dark .grain { opacity: .14; filter: invert(1); }
 /* el punto es el mouse; el visor (4 esquinas) lo sigue y se engancha a links y botones */
 .tcur, .tcur__dot { position: fixed; top: 0; left: 0; z-index: 300; pointer-events: none; display: none; mix-blend-mode: difference; will-change: transform; }
 .has-cursor .tcur, .has-cursor .tcur__dot { display: block; }
-.has-cursor, .has-cursor a, .has-cursor button, .has-cursor [role=button] { cursor: none; }
+/* el punto es el cursor del sistema (dibujado con SVG): cero retraso. Solo la cajita del visor sigue con delay */
+.has-cursor, .has-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='6' cy='6' r='2.8' fill='%23fff' stroke='%230E0E0E' stroke-opacity='.75' stroke-width='1.4'/%3E%3C/svg%3E") 6 6, none !important; }
+.has-cursor .tcur__dot { display: none; }
 .tcur { width: 30px; height: 30px; transition: opacity .3s; }
 .tcur__c { position: absolute; width: 9px; height: 9px; border: 0 solid #fff; transition: transform .35s var(--ease-out), width .35s var(--ease-out), height .35s var(--ease-out); }
 .tcur__c--tl { left: 0; top: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
@@ -92,9 +94,6 @@ body.is-dark .grain { opacity: .14; filter: invert(1); }
 .tcur__dot::before { content: ""; position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; background: #fff; border-radius: 50%; transition: transform .3s var(--ease-out); }
 /* enganchado: esquinas más largas */
 .cur-lock .tcur__c { width: 13px; height: 13px; }
-/* enganchado: el punto deja de invertir colores (en tonos medios desaparecía) y lleva un aro oscuro: se ve sobre cualquier fondo */
-.cur-lock .tcur__dot { mix-blend-mode: normal; }
-.cur-lock .tcur__dot::before { transform: scale(1.2); box-shadow: 0 0 0 1.5px rgba(14,14,14,.7), 0 0 10px rgba(0,0,0,.35); }
 /* click: las esquinas se cierran */
 .cur-down .tcur__c--tl { transform: translate(4px, 4px); }
 .cur-down .tcur__c--tr { transform: translate(-4px, 4px); }
