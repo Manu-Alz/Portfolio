@@ -139,7 +139,7 @@
     [".step p", 3, "Responsible for pool safety during the season and for daily service to residents and visitors."],
     [".step p", 4, "A formal technical foundation for what I was already doing on my own. Not completed: I took what I needed and kept building."],
     [".step p", 5, "Launched Punta del Este’s events guide in three languages, added apps and sites for judo and built my own products: a CRM, a music player and a team workflow SaaS. Alongside, a Business Administration course."],
-    [".step p", 6, "Moving to study Communication and train judo with the aim of competing. I work 4 hours a day on site at Judokan Uruguay and keep taking freelance brand, web and video projects."],
+    [".step p", 6, "Moving to study Communication and train judo with the aim of competing. At Judokan Uruguay, 4 hours a day, I run the gym and everything digital at the club, and I’ll soon teach the youngest kids. Alongside that, I keep taking freelance brand, web and video projects."],
     [".step--cv .step__tag", 0, "All on one page"], [".step--cv h3", 0, "See the full CV"], [".step--cv p", 0, "Experience, education, languages and references. Ready to print or save as PDF."],
     [".path__cvfix", 0, "Full CV ↗"],
     // gráfica
