@@ -92,7 +92,9 @@ body.is-dark .grain { opacity: .14; filter: invert(1); }
 .tcur__dot::before { content: ""; position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; background: #fff; border-radius: 50%; transition: transform .3s var(--ease-out); }
 /* enganchado: esquinas más largas */
 .cur-lock .tcur__c { width: 13px; height: 13px; }
-.cur-lock .tcur__dot::before { transform: scale(.5); }
+/* enganchado: el punto deja de invertir colores (en tonos medios desaparecía) y lleva un aro oscuro: se ve sobre cualquier fondo */
+.cur-lock .tcur__dot { mix-blend-mode: normal; }
+.cur-lock .tcur__dot::before { transform: scale(1.2); box-shadow: 0 0 0 1.5px rgba(14,14,14,.7), 0 0 10px rgba(0,0,0,.35); }
 /* click: las esquinas se cierran */
 .cur-down .tcur__c--tl { transform: translate(4px, 4px); }
 .cur-down .tcur__c--tr { transform: translate(-4px, 4px); }
