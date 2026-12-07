@@ -90,6 +90,7 @@ body.is-dark .grain { opacity: .14; filter: invert(1); }
   opacity: .55; transition: opacity .3s;
 }
 .cur-label .tcur__tag { opacity: 1; }
+.cur-lock:not(.cur-label) .tcur__tag { opacity: 0; } /* encuadrado sin etiqueta (barra): sin coordenadas colgando */
 .cur-label .tcur__tag::before { content: "● "; }
 .tcur__dot::before { content: ""; position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; background: #fff; border-radius: 50%; transition: transform .3s var(--ease-out); }
 /* enganchado: esquinas más largas */

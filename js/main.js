@@ -599,8 +599,10 @@ const T = window.T || ((es) => es);
         const tgt = (fsel && el.querySelector(fsel)) || el;
         const r = rectOf(tgt);
         const big = !fsel && (r.width > innerWidth * 0.6 || r.height > innerHeight * 0.45);
-        label = el.getAttribute("data-cursor") || "";
-        if (!big) { locked = tgt; root.classList.add("cur-lock"); if (!label) label = "Lock"; }
+        // en la barra de arriba la etiqueta colgaría por debajo del borde: ahí solo el encuadre
+        const inNav = !!el.closest(".nav");
+        label = inNav ? "" : el.getAttribute("data-cursor") || "";
+        if (!big) { locked = tgt; root.classList.add("cur-lock"); if (!label && !inNav) label = "Lock"; }
         if (fsel) { void box.offsetWidth; root.classList.add("cur-af"); }
         if (label) { tag.textContent = label; root.classList.add("cur-label"); }
       }
