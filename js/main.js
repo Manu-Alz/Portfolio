@@ -26,6 +26,10 @@ const T = window.T || ((es) => es);
   const tick = () => $$("[data-clock]").forEach((el) => (el.textContent = fmt.format(new Date())));
   tick(); setInterval(tick, 15000);
 
+  /* ---------- Año actual ("Portfolio 2026", "© 2026"): pasa solo cada enero ---------- */
+  const year = new Date().getFullYear();
+  $$("[data-year]").forEach((el) => { if (year > +el.textContent) el.textContent = year; });
+
   /* ---------- Clima y olas en Punta del Este (Open-Meteo, sin clave ni datos del visitante) ---------- */
   (async () => {
     const out = $("[data-wx]");

@@ -99,8 +99,8 @@
           <h2 class="mono">Experiencia</h2>
           <div class="item">
             <span class="when mono">Dic. 2026 — hoy</span>
-            <div><h3>Gimnasio, digital y redes</h3><span class="where mono">Judokan Uruguay · presencial, 4 h diarias</span>
-              <p>A cargo del gimnasio: rutinas y atención de clientes. Responsable de todo lo digital del club, incluido el sitio web y las redes sociales. Mantenimiento y orden del espacio. Próximamente, clases de judo para los más chicos.</p></div>
+            <div><h3>Gimnasio, digital y redes</h3><span class="where mono">Judokan Uruguay · digital desde dic. 2026 · presencial desde mar. 2027, 4 h diarias</span>
+              <p>Desde diciembre de 2026, responsable de todo lo digital del club, incluido el sitio web y las redes sociales. Desde marzo de 2027, presencial: a cargo del gimnasio (rutinas y atención de clientes), mantenimiento y orden del espacio y, más adelante, clases de judo para los más chicos.</p></div>
           </div>
           <div class="item">
             <span class="when mono">2023 — hoy</span>
@@ -164,9 +164,11 @@
       </aside>
     </div>
 
-    <div class="foot mono"><span>Manuel Alzugaray — CV 2026</span><span>manu-alz.github.io/Portfolio</span></div>
+    <div class="foot mono"><span>Manuel Alzugaray — CV <span data-year>2026</span></span><span>manu-alz.github.io/Portfolio</span></div>
   </main>
   <script>
+  /* año actual en el pie (pasa solo cada enero) */
+  document.querySelectorAll("[data-year]").forEach((el) => { const y = new Date().getFullYear(); if (y > +el.textContent) el.textContent = y; });
   /* CV en español (base) o inglés, según el idioma elegido en el portfolio */
   (() => {
     let lang = "es";
@@ -196,8 +198,8 @@
     set(".profile", 0, "Bilingual (Spanish–English) International Baccalaureate graduate, planning to study Communication at UdelaR from 2027. Judo is a central part of my life. I grew up in a family of high-performance athletes and professionals, which shaped my discipline, consistency and teamwork. I have dyslexia, which led me to develop strong visual-spatial reasoning, adaptability and a proactive attitude. Self-taught in programming and strength training.");
     const when = ["Dec. 2026 — today", "2023 — today", "2024 — today", "Summers", "1 year"];
     when.forEach((t, i) => set(".item .when", i, t));
-    set(".item h3", 0, "Gym, digital &amp; social media"); set(".item .where", 0, "Judokan Uruguay · on site, 4 h a day");
-    set(".item p", 0, "In charge of the gym: training plans and client care. Responsible for everything digital at the club, including the website and social media. Upkeep and tidying of the space. Soon, judo classes for the youngest members.");
+    set(".item h3", 0, "Gym, digital &amp; social media"); set(".item .where", 0, "Judokan Uruguay · digital since Dec. 2026 · on site from Mar. 2027, 4 h a day");
+    set(".item p", 0, "Since December 2026, responsible for everything digital at the club, including the website and social media. From March 2027, on site: in charge of the gym (training plans and client care), upkeep and tidying of the space and, later on, judo classes for the youngest members.");
     set(".item h3", 1, "Programming &amp; web development"); set(".item .where", 1, "Freelance");
     set(".item p", 1, "Websites for clients and my own projects, defining with each client what they needed. Own brand: Eventos PDE, Punta del Este’s events guide in three languages. Own products: Nexo (CRM), Pulso (music player) and Cadence (team workflow SaaS).");
     set(".item h3", 2, "Strength coach"); set(".item .where", 2, "Freelance");
